@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Runs SF_Review_Decision_Request so the Admission Director can approve, return or reject the pending Decision Request for this applicant.</description>
+    <flowDefinition>SF_Review_Decision_Request</flowDefinition>
+    <label>Review Decision Request</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

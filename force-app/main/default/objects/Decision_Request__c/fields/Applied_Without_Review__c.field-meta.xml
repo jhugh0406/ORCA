@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Applied_Without_Review__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Checked when the request was submitted by a member of the Admission Director group and applied immediately with no review (ADR-009). Origin: Admission Decision Request build (design v3, ADR-008, ADR-009).</description>
+    <inlineHelpText>Checked when the Director submitted this request and it was applied without a review step.</inlineHelpText>
+    <label>Applied Without Review</label>
+    <trackHistory>true</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

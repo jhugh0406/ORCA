@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Statement_of_Purpose_Score__c</fullName>
+    <description>Test-optional rubric score, 1 to 4 (1 = Unclear, 2 = Organized, but not structured well, 3 = Organized, but not fully developed, 4 = Written with purpose and clearly defined future goals). Origin: Admission Decision Request build (design v3, ADR-008, ADR-009).</description>
+    <externalId>false</externalId>
+    <inlineHelpText>1 to 4: Unclear / Organized, but not structured well / Organized, but not fully developed / Written with purpose and clearly defined future goals.</inlineHelpText>
+    <label>Statement of Purpose Score</label>
+    <precision>1</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

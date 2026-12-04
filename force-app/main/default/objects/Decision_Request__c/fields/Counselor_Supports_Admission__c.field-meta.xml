@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Counselor_Supports_Admission__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Rubric Counselor point: adds 1 to Total Score when the Counselor supports admission. Origin: Admission Decision Request build (design v3, ADR-008, ADR-009).</description>
+    <inlineHelpText>Check if you support admitting this applicant. Adds 1 point to the Total Score.</inlineHelpText>
+    <label>Counselor Supports Admission</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

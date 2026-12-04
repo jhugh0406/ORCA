@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Score__c</fullName>
+    <description>Test-optional rubric total: the nine 1-4 scores plus 1 when the Counselor supports admission (maximum 37). Copied to the Application Decision Score on approval. Origin: Admission Decision Request build (design v3, ADR-008, ADR-009).</description>
+    <externalId>false</externalId>
+    <formula>Academic_Rigor_Score__c + Co_Curricular_Score__c + Extracurricular_Score__c + GPA_Score__c + Innovation_Creativity_Score__c + Achievements_Score__c + Recommendation_Score__c + Written_Analytical_Score__c + Statement_of_Purpose_Score__c + IF(Counselor_Supports_Admission__c, 1, 0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Sum of the rubric scores plus the Counselor point. Maximum 37.</inlineHelpText>
+    <label>Total Score</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

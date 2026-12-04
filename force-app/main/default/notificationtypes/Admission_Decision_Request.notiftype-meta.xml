@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomNotificationType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customNotifTypeName>Admission Decision Request</customNotifTypeName>
+    <description>Bell notifications for Decision Requests: to the Admission Director on submit, to the Counselor on Return or Reject.</description>
+    <desktop>true</desktop>
+    <masterLabel>Admission Decision Request</masterLabel>
+    <mobile>true</mobile>
+    <slack>false</slack>
+</CustomNotificationType>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Runs SF_Request_Admission_Decision so the Counselor can request an admission decision for this applicant. The applicant is identified by this record&apos;s Id.</description>
+    <flowDefinition>SF_Request_Admission_Decision</flowDefinition>
+    <label>Request Admission Decision</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>
