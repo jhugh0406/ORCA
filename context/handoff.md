@@ -7,46 +7,46 @@ only ever rewrites the block between its markers.
 <!-- Written by Orchestrate at the end of each session. Edits inside this block are
      replaced next session; anything OUTSIDE it is yours and is never touched. -->
 ### Engagement state — 2026-12-04
-**Status:** on track — Admission Decision built and validated on feature branch (PR #1); not deployed. Next: merge, deploy, add Joey to Director group, hand-test.
+**Status:** on track — Admission Decision rebuilt as master-detail on Individual Application; validated on feature branch (PR #1), not deployed. Next: review/merg…
 
 **Done this session**
-- Built Decision Request object (24 fields, tab, 3 list views, sharing rule for Director group)
-- Built Counselor flow and Director custom-screen flow with approve/return/reject, rubric adjustment and required comments
-- Approval flow creates Application Decision for Admit/Hold/Deny, sets Deposit or Cancel dates, fixes Opportunity flow overwriting Deny decided-by field
-- Notifications to Director on submit/resubmit and to Counselor on return/reject
-- Joey as Director-group counselor: applied without review, flagged 'Applied Without Review'
-- Added 'Request Admission Decision' and 'Review Decision Request' buttons to Opportunity and Individual Application layouts and Lightning record pages
-- Granted access on Admission Staff, Admin, Exec and System Administrator profiles, after backing up current profile permissions
-- Fixed System Administrator profile filename (internal name is 'Admin')
+- Reworked Decision Request as master-detail child of Admissions Individual Application (14 fields, related list on application layouts)
+- Scores saved to Person Examination (Test Optional) with verification status; Application Decision Score copied from exam
+- Added Opportunity lookup and unique hidden Opportunity Id to Person Examination (one exam per Opportunity)
+- Exam selection logic: linked exam, else newest unlinked Test Optional exam, else create new
+- Flows rollback on save failure; clearer message when no Admissions application exists
+- Committed and pushed test guide docs/admission-decision-request.md (previously never committed)
+- Validated 51 components; all 18 existing org tests passed; check-only, nothing deployed
 
 **Open items**
+- Review and merge PR #1 (description still describes v1; comment added)
 - Deploy to org (not yet deployed)
-- Add Joey Hughes to Director group via script in branch (group membership is data)
-- Hand-test flows per docs/admission-decision-request.md (no automated tests for flows)
-- Check Individual Application button bar after deploy (new button list written for its two layouts)
-- Confirm Counselor checkbox interpretation with user (carried from design; user's choice was implemented as Counselor's checkbox worth 1 point)
-- Revise design document to v4 (still v3 per prior state; not confirmed done this session)
+- Add Joey Hughes to Director group via branch script (group membership is data)
+- Hand-test the 12 cases in docs/admission-decision-request.md (flows untested at runtime)
+- Verify Individual Application button bar after deploy
+- Confirm Counselor checkbox interpretation with user (Counselor's checkbox worth 1 point)
+- Revise design document to v4 (not confirmed done)
+- Counselors can now see each other's requests (master-detail access follows application; Admissions role can edit all); confirm acceptable
 
 **Decisions**
+- Decision Request is master-detail child of Admissions Individual Application (replaces private record + Director sharing rule)
+- Exam stores verification status: Not Verified on Counselor submit, Accepted on Director approve, Rejected on Reject, unchanged on Return
+- Exactly one Test Optional exam per Opportunity, enforced by unique hidden Opportunity Id field
+- Exam only links to Contact and Account, not the Individual Application
 - Only Admit, Hold and Deny create an Application Decision record
 - Waive Deposit and Withdraw/Cancel only update Opportunity on approval
 - Need more info maps to Hold
-- Rubric includes 'Counselor supports admission' checkbox worth 1 point; max Total Score 37
-- Return reopens request for Counselor; Reject ends it
-- Buttons on Lightning record pages as well as all layouts and record types (built on Opportunity and Individual Application)
-- Use 'Admit' org value rather than 'Accept'
-- Decision Request records private by default, shared to Director group via sharing rule
+- Rubric: 'Counselor supports admission' checkbox worth 1 point; max Total Score 37
 
 **Blockers**
 - None
 
 **Next**
-- Open/refresh PR #1 and review
-- Merge to main
+- Review and merge PR #1 to main
 - Run a Deploy session to ship to the org
 - Add Joey Hughes to the Director group using the branch script
-- Hand-test flows using docs/admission-decision-request.md
-- Verify Individual Application button bar after deploy
+- Hand-test flows using docs/admission-decision-request.md (12 cases)
+- Verify Individual Application button bar and related list after deploy
 
 **Checked live on 2026-12-04:** the repository
 ### Last session — 2026-12-04
@@ -65,12 +65,13 @@ only ever rewrites the block between its markers.
 Next: open/refresh the PR → review → merge to main → run a Deploy session to ship. This work is NOT live yet.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-I built everything with your choices, and it passed validation against the sandbox. As you asked, nothing was deployed: the org still has no Decision Request object and no Director group. The work is on `feature/admission-decision-request`, with [pull request #1](https://github.com/jhugh0406/ORCA/pull/1) open into main.
+I've reworked the build with all four of your answers. It passed validation against the sandbox, and nothing was deployed. The changes are pushed to `feature/admission-decision-request`, which updates [pull request #1](https://github.com/jhugh0406/ORCA/pull/1). I added a comment there, because the original description still describes the first version.
 
-**What I built**
-- **Decision Request object.** Records are private by default, and a sharing rule lets the Admission Director group read and edit all of them.
-  - It has 24 fields: the request details, the 9 rubric scores plus the "Counselor supports admission" checkbox, a Total Score out of 37, and the review details.
-  - It also has a tab and three list views, including "Pending Direct
+**Your four answers, all done**
+- **Scores saved when the Counselor submits, then verified:**
+  - The rubric is saved to the Test Optional exam as "Not Verified".
+  - The Director edits the same exam record. Approve sets it to "Accepted" and Reject sets it to "Rejected". Return leaves it as it is for the Counselor.
+  - The Application Decision's Score is c
 
 _[summary truncated — see the session record for the full text]_
 <!-- orchestrate:session-state:end -->

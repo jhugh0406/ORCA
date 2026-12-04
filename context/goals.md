@@ -29,3 +29,9 @@ _Added automatically by Orchestrate when the turn finished._
 - Keep the Director's approval in place so no decision is applied before review
 
 _Added automatically by Orchestrate when the turn finished._
+
+## 2026-12-04
+
+- Add an internal admission decision screen flow that replaces the FormAssembly form for Counselor decision requests, with Director approval before any Application Decision is created.
+
+_Added automatically by Orchestrate when the turn finished._

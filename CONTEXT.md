@@ -25,13 +25,17 @@ _Kept up to date by Orchestrate from the sessions (last 2026-12-04). Edit it and
 - [`context/environment.md`](context/environment.md) — orgs, sandboxes and connection references
 - [`context/gotchas.md`](context/gotchas.md) — what will bite you
 - [`context/sessions/README.md`](context/sessions/README.md) — one record per session: what each did, decided and left open
-- Decisions in [`context/decisions/`](context/decisions/) (12, newest first):
+- Decisions in [`context/decisions/`](context/decisions/) (16, newest first):
   - [ADR-004 — Waive deposit and withdraw/cancel outcomes update the Opportunity on approval](context/decisions/2026-12-04-waive-deposit-and-withdraw-cancel-outcomes-update-the-opport.md)
   - [ADR-010 — Use a custom Director screen flow for the approval step, not a standard Approval Process](context/decisions/2026-12-04-use-a-custom-director-screen-flow-for-the-approval-step-not.md)
+  - [ADR-013 — Test Optional rubric scores live on Person Examination (Test Optional record type), not on Decision Request](context/decisions/2026-12-04-test-optional-scores-live-on-person-examination.md)
+  - [ADR-015 — Test Optional scores are written to Person Examination at submit, then verified](context/decisions/2026-12-04-test-optional-scores-are-written-to-person-examination-at-su.md)
+  - [ADR-014 — One Test Optional exam per Opportunity; Decision Request is a master-detail child of Individual Application](context/decisions/2026-12-04-test-optional-exam-per-opportunity-and-master-detail.md)
   - [ADR-006 — Test Optional applicants are scored on a 37-point rubric](context/decisions/2026-12-04-test-optional-applicants-are-scored-on-a-37-point-rubric.md)
   - [ADR-012 — Skip approval when the Director submits a request as Counselor](context/decisions/2026-12-04-skip-approval-when-the-director-submits-a-request-as-counsel.md)
   - [ADR-005 — Rejected or returned requests notify the Counselor](context/decisions/2026-12-04-rejected-or-returned-requests-notify-the-counselor.md)
   - [ADR-011 — Grant access to the admission decision objects directly on profiles, not through permission sets](context/decisions/2026-12-04-grant-access-to-the-admission-decision-objects-directly-on-p.md)
+  - [ADR-016 — Exam records are not linked to the Individual Application](context/decisions/2026-12-04-exam-records-are-not-linked-to-the-individual-application.md)
   - [Director and outcome rules for admission decisions](context/decisions/2026-12-04-director-and-outcome-rules-for-admission-decisions.md)
   - [ADR-007 — Decision button goes on all layouts and record types](context/decisions/2026-12-04-decision-button-goes-on-all-layouts-and-record-types.md)
   - [ADR-002 — Counselor requests go to a Pending Director Review step before any Application Decision is created](context/decisions/2026-12-04-counselor-requests-go-to-a-pending-director-review-step-befo.md)
