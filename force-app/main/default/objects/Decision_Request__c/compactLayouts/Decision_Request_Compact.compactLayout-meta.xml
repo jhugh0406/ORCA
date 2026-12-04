@@ -5,6 +5,6 @@
     <fields>Opportunity__c</fields>
     <fields>Requested_Action__c</fields>
     <fields>Status__c</fields>
-    <fields>Total_Score__c</fields>
+    <fields>Test_Optional_Exam__c</fields>
     <label>Decision Request Compact</label>
 </CompactLayout>

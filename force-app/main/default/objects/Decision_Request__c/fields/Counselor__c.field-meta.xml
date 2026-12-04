@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Counselor__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
-    <description>The Admission Counselor who submitted the request; notified on Return or Reject. Origin: Admission Decision Request build (design v3, ADR-008, ADR-009).</description>
+    <description>The Admission Counselor who submitted the request; notified on Return or Reject. Origin: Admission Decision Request build (design v3, ADR-008, ADR-009, ADR-013, ADR-014).</description>
     <inlineHelpText>The Counselor who submitted this request.</inlineHelpText>
     <label>Counselor</label>
     <referenceTo>User</referenceTo>

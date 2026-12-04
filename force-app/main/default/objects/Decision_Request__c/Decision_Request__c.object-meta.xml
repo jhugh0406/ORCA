@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
-    <actionOverrides>
-        <actionName>View</actionName>
-        <type>Default</type>
-    </actionOverrides>
+    <actionOverrides><actionName>View</actionName><type>Default</type></actionOverrides>
     <allowInChatterGroups>false</allowInChatterGroups>
     <compactLayoutAssignment>Decision_Request_Compact</compactLayoutAssignment>
     <deploymentStatus>Deployed</deploymentStatus>
-    <description>A Counselor's request for an admission decision on one applicant (Admit, Admit and Waive Deposit, Hold, Deny, Waive Deposit, Withdraw or Cancel). It waits in Pending Director Review until the Admission Director approves, returns or rejects it. An Application Decision is created only on approval. Requests submitted by a member of the Admission Director group are applied immediately. Origin: Admission Decision Request build (design v3, ADR-008, ADR-009).</description>
+    <description>A Counselor&apos;s request for an admission decision on one applicant (Admit, Admit and Waive Deposit, Hold, Deny, Waive Deposit, Withdraw or Cancel). It waits in Pending Director Review until the Admission Director approves, returns or rejects it. An Application Decision is created only on approval. Requests submitted by a member of the Admission Director group are applied immediately. Each request is a master-detail child of the Admissions Individual Application, so access follows that application. Test Optional rubric scores live on the linked Test Optional Person Examination, not on this object. Origin: Admission Decision Request build (design v3, ADR-008, ADR-009, ADR-013, ADR-014).</description>
     <enableActivities>false</enableActivities>
     <enableBulkApi>true</enableBulkApi>
     <enableFeeds>false</enableFeeds>
@@ -17,7 +14,7 @@
     <enableSearch>true</enableSearch>
     <enableSharing>true</enableSharing>
     <enableStreamingApi>true</enableStreamingApi>
-    <externalSharingModel>Private</externalSharingModel>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
     <label>Decision Request</label>
     <nameField>
         <displayFormat>DR-{00000}</displayFormat>
@@ -31,6 +28,6 @@
         <searchResultsAdditionalFields>Requested_Action__c</searchResultsAdditionalFields>
         <searchResultsAdditionalFields>Status__c</searchResultsAdditionalFields>
     </searchLayouts>
-    <sharingModel>Private</sharingModel>
+    <sharingModel>ControlledByParent</sharingModel>
     <visibility>Public</visibility>
 </CustomObject>

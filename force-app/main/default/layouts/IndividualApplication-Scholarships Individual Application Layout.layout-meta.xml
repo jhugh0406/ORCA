@@ -222,6 +222,17 @@
         </platformActionListItems>
     </platformActionList>
     <relatedLists>
+        <fields>NAME</fields>
+        <fields>Requested_Action__c</fields>
+        <fields>Status__c</fields>
+        <fields>Counselor__c</fields>
+        <fields>Reviewed_Date__c</fields>
+        <fields>CREATED_DATE</fields>
+        <relatedList>Decision_Request__c.Individual_Application__c</relatedList>
+        <sortField>CREATED_DATE</sortField>
+        <sortOrder>Desc</sortOrder>
+    </relatedLists>
+    <relatedLists>
         <fields>Name</fields>
         <fields>DocumentType</fields>
         <fields>Status</fields>

@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Opportunity__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
-    <description>The applicant Opportunity the request is about. Set by the request flow from the record Id. Origin: Admission Decision Request build (design v3, ADR-008, ADR-009).</description>
+    <description>The applicant Opportunity the request is about. Set by the request flow from the record Id. Origin: Admission Decision Request build (design v3, ADR-008, ADR-009, ADR-013, ADR-014).</description>
     <inlineHelpText>The applicant Opportunity this request is for.</inlineHelpText>
     <label>Opportunity</label>
     <referenceTo>Opportunity</referenceTo>

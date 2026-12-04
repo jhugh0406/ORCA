@@ -6,46 +6,8 @@
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
         <label>Request</label>
-        <layoutColumns>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Name</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Opportunity__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Individual_Application__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Applicant__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Counselor__c</field>
-            </layoutItems>
-        </layoutColumns>
-        <layoutColumns>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Status__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>Requested_Action__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Test_Optional__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Applied_Without_Review__c</field>
-            </layoutItems>
-        </layoutColumns>
+        <layoutColumns><layoutItems><behavior>Readonly</behavior><field>Name</field></layoutItems><layoutItems><behavior>Readonly</behavior><field>Opportunity__c</field></layoutItems><layoutItems><behavior>Required</behavior><field>Individual_Application__c</field></layoutItems><layoutItems><behavior>Readonly</behavior><field>Applicant__c</field></layoutItems><layoutItems><behavior>Readonly</behavior><field>Counselor__c</field></layoutItems></layoutColumns>
+        <layoutColumns><layoutItems><behavior>Readonly</behavior><field>Status__c</field></layoutItems><layoutItems><behavior>Edit</behavior><field>Requested_Action__c</field></layoutItems><layoutItems><behavior>Readonly</behavior><field>Test_Optional__c</field></layoutItems><layoutItems><behavior>Readonly</behavior><field>Test_Optional_Exam__c</field></layoutItems><layoutItems><behavior>Readonly</behavior><field>Applied_Without_Review__c</field></layoutItems></layoutColumns>
         <style>TwoColumnsTopToBottom</style>
     </layoutSections>
     <layoutSections>
@@ -53,73 +15,8 @@
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
         <label>Rationale</label>
-        <layoutColumns>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>Rationale__c</field>
-            </layoutItems>
-        </layoutColumns>
-        <layoutColumns>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Director_Comments__c</field>
-            </layoutItems>
-        </layoutColumns>
-        <style>TwoColumnsTopToBottom</style>
-    </layoutSections>
-    <layoutSections>
-        <customLabel>true</customLabel>
-        <detailHeading>true</detailHeading>
-        <editHeading>true</editHeading>
-        <label>Test-Optional Rubric</label>
-        <layoutColumns>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>Academic_Rigor_Score__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>Co_Curricular_Score__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>Extracurricular_Score__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>GPA_Score__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>Innovation_Creativity_Score__c</field>
-            </layoutItems>
-        </layoutColumns>
-        <layoutColumns>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>Achievements_Score__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>Recommendation_Score__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>Written_Analytical_Score__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>Statement_of_Purpose_Score__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
-                <field>Counselor_Supports_Admission__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Total_Score__c</field>
-            </layoutItems>
-        </layoutColumns>
+        <layoutColumns><layoutItems><behavior>Edit</behavior><field>Rationale__c</field></layoutItems></layoutColumns>
+        <layoutColumns><layoutItems><behavior>Readonly</behavior><field>Director_Comments__c</field></layoutItems></layoutColumns>
         <style>TwoColumnsTopToBottom</style>
     </layoutSections>
     <layoutSections>
@@ -127,22 +24,8 @@
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
         <label>Review</label>
-        <layoutColumns>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Reviewed_By__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Reviewed_Date__c</field>
-            </layoutItems>
-        </layoutColumns>
-        <layoutColumns>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Application_Decision__c</field>
-            </layoutItems>
-        </layoutColumns>
+        <layoutColumns><layoutItems><behavior>Readonly</behavior><field>Reviewed_By__c</field></layoutItems><layoutItems><behavior>Readonly</behavior><field>Reviewed_Date__c</field></layoutItems></layoutColumns>
+        <layoutColumns><layoutItems><behavior>Readonly</behavior><field>Application_Decision__c</field></layoutItems></layoutColumns>
         <style>TwoColumnsTopToBottom</style>
     </layoutSections>
     <layoutSections>
@@ -150,18 +33,8 @@
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
         <label>System Information</label>
-        <layoutColumns>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>CreatedById</field>
-            </layoutItems>
-        </layoutColumns>
-        <layoutColumns>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>LastModifiedById</field>
-            </layoutItems>
-        </layoutColumns>
+        <layoutColumns><layoutItems><behavior>Readonly</behavior><field>CreatedById</field></layoutItems></layoutColumns>
+        <layoutColumns><layoutItems><behavior>Readonly</behavior><field>LastModifiedById</field></layoutItems></layoutColumns>
         <style>TwoColumnsTopToBottom</style>
     </layoutSections>
     <showEmailCheckbox>false</showEmailCheckbox>

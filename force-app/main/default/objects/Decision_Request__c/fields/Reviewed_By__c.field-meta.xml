@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Reviewed_By__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
-    <description>The Director who approved, returned or rejected the request. Origin: Admission Decision Request build (design v3, ADR-008, ADR-009).</description>
+    <description>The Director who approved, returned or rejected the request. Origin: Admission Decision Request build (design v3, ADR-008, ADR-009, ADR-013, ADR-014).</description>
     <inlineHelpText>Who reviewed this request.</inlineHelpText>
     <label>Reviewed By</label>
     <referenceTo>User</referenceTo>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Status__c</fullName>
-    <description>Review status. Only the review flows change it. Origin: Admission Decision Request build (design v3, ADR-008, ADR-009).</description>
+    <description>Review status. Only the review flows change it. Origin: Admission Decision Request build (design v3, ADR-008, ADR-009, ADR-013, ADR-014).</description>
     <inlineHelpText>Pending Director Review until the Director approves, returns or rejects the request.</inlineHelpText>
     <label>Status</label>
     <required>false</required>
@@ -11,26 +11,10 @@
         <restricted>true</restricted>
         <valueSetDefinition>
             <sorted>false</sorted>
-            <value>
-                <fullName>Pending Director Review</fullName>
-                <default>true</default>
-                <label>Pending Director Review</label>
-            </value>
-            <value>
-                <fullName>Approved</fullName>
-                <default>false</default>
-                <label>Approved</label>
-            </value>
-            <value>
-                <fullName>Returned</fullName>
-                <default>false</default>
-                <label>Returned</label>
-            </value>
-            <value>
-                <fullName>Rejected</fullName>
-                <default>false</default>
-                <label>Rejected</label>
-            </value>
+            <value><fullName>Pending Director Review</fullName><default>true</default><label>Pending Director Review</label></value>
+            <value><fullName>Approved</fullName><default>false</default><label>Approved</label></value>
+            <value><fullName>Returned</fullName><default>false</default><label>Returned</label></value>
+            <value><fullName>Rejected</fullName><default>false</default><label>Rejected</label></value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

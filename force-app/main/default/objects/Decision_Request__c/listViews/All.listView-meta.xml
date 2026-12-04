@@ -6,7 +6,7 @@
     <columns>Requested_Action__c</columns>
     <columns>Status__c</columns>
     <columns>Counselor__c</columns>
-    <columns>Total_Score__c</columns>
+    <columns>Test_Optional_Exam__c</columns>
     <columns>CREATED_DATE</columns>
     <filterScope>Everything</filterScope>
     <label>All</label>

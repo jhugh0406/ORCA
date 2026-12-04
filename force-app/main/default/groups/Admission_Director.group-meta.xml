@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Group xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Admission Director(s) who review Decision Requests. Members are notified of new requests, can approve, return or reject them, and their own requests are applied without review (ADR-009). Initial member: Joey Hughes (added by scripts/apex/addAdmissionDirectorMember.apex).</description>
+    <description>Admission Director(s) who review Decision Requests. Members are notified of new requests (record access comes from the parent Individual Application), can approve, return or reject them, and their own requests are applied without review (ADR-009). Initial member: Joey Hughes (added by scripts/apex/addAdmissionDirectorMember.apex).</description>
     <doesIncludeBosses>false</doesIncludeBosses>
     <name>Admission Director</name>
 </Group>

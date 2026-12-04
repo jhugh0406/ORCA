@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Applicant__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
-    <description>The applicant Person Account (the Opportunity Account). Origin: Admission Decision Request build (design v3, ADR-008, ADR-009).</description>
+    <description>The applicant Person Account (the Opportunity Account). Origin: Admission Decision Request build (design v3, ADR-008, ADR-009, ADR-013, ADR-014).</description>
     <inlineHelpText>The applicant this request is for.</inlineHelpText>
     <label>Applicant</label>
     <referenceTo>Account</referenceTo>
