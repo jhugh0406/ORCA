@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Test_Optional__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Copy of the Opportunity Test Optional flag when the request was submitted. When checked the rubric is scored on the Test Optional Exam. Origin: Admission Decision Request build (design v3, ADR-008, ADR-009, ADR-013, ADR-014).</description>
+    <inlineHelpText>Checked when the applicant applied test optional, so the rubric applies.</inlineHelpText>
+    <label>Test Optional</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

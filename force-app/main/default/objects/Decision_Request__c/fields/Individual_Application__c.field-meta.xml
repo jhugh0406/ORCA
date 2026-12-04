@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Individual_Application__c</fullName>
+    <description>Parent (master-detail) Admissions Individual Application. The request flow sets it by record Id; the Application Decision is linked to the same application on approval. Read access to the application is enough to create a request. Origin: Admission Decision Request build (design v3, ADR-008, ADR-009, ADR-013, ADR-014).</description>
+    <inlineHelpText>The Admissions application this request belongs to.</inlineHelpText>
+    <label>Individual Application</label>
+    <referenceTo>IndividualApplication</referenceTo>
+    <relationshipLabel>Decision Requests</relationshipLabel>
+    <relationshipName>Decision_Requests</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackHistory>false</trackHistory>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>true</writeRequiresMasterRead>
+</CustomField>
