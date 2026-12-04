@@ -15,9 +15,9 @@ Replaces the admission decision part of FormAssembly form 168 with internal scre
 
 | Flow | What it does |
 |---|---|
-| `SF_Request_Admission_Decision` | Counselor button on Opportunity and Individual Application. Finds the applicant by record Id, requires an Admissions Individual Application (newest one if several), offers stage-appropriate actions, and for Test Optional decision requests shows the rubric. The rubric is pre-filled from the exam linked to this Opportunity; otherwise the applicant's newest Test Optional exam with no Opportunity; otherwise a new exam is created (Contact + Account set, Individual Application left blank, ScoreType Actual). Saved as **Not Verified**. Any save failure rolls everything back. |
+| `SF_Request_Admission_Decision` | Counselor button on Opportunity and Individual Application. Finds the applicant by record Id, requires an Admissions Individual Application (newest one if several), offers stage-appropriate actions, and for Test Optional decision requests shows the rubric. The rubric is pre-filled from the exam linked to this Opportunity; otherwise a new exam is created (older exams not linked to an Opportunity are never reused) (Contact + Account set, Individual Application left blank, ScoreType Actual). Saved as **Not Verified**. Any save failure rolls everything back. |
 | `SF_Review_Decision_Request` | Director button. Director group only. Approve saves any adjusted scores to the exam and applies the request; Return reopens it for the Counselor (exam stays Not Verified); Reject ends it and sets the exam to **Rejected**. Comments required to return or reject. |
-| `SUB_Apply_Decision_Request` | Applies an approved request: Admit / Hold / Deny create the Application Decision (Score copied from the exam); Waive Deposit and Withdraw/Cancel update the Opportunity; a linked exam is set to **Accepted**. |
+| `SUB_Apply_Decision_Request` | Applies an approved request: Admit / Hold / Deny create the Application Decision (Score copied from the exam); Waive Deposit and Withdraw/Cancel update the Opportunity; a linked exam is set to **Accepted** and its Verification Date is set to the approval date and time. |
 | `RT_Decision_Request_Notify` | Bell notification to the Director group on submit/resubmit, to the Counselor on Return/Reject. |
 
 A request from a member of the Admission Director group is applied immediately, flagged Applied Without Review (ADR-009).
@@ -37,8 +37,8 @@ A request from a member of the Admission Director group is applied immediately, 
 
 1. Counselor, Test Optional applicant with no exam: request Admit → new Test Optional exam (Not Verified, Opportunity set, Score = total), "Test Optional Score Report" checklist item created, request Pending, Director notified.
 2. Same Opportunity again while pending → blocked.
-3. Director approves with one score changed → exam updated and Accepted, Application Decision created with that Score, stage Accepted.
-4. Applicant with an older unlinked exam → screen pre-filled from it; on submit it is linked to the Opportunity (no new exam).
+3. Director approves with one score changed → exam updated, Verification Status Accepted and Verification Date filled in, Application Decision created with that Score, stage Accepted.
+4. Applicant with an older exam not linked to any Opportunity → screen starts blank; on submit a NEW exam is created and linked to this Opportunity; the older exam is left unchanged.
 5. Director returns → Counselor notified; Counselor reopens, rubric pre-filled from the same exam.
 6. Director rejects → exam Rejected, Counselor notified.
 7. Deny → Application Decision's Decision Authority is the Director, not the integration user.
