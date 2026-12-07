@@ -13,10 +13,10 @@
             <sorted>false</sorted>
             <value><fullName>Admit</fullName><default>false</default><label>Admit</label></value>
             <value><fullName>Admit and Waive Deposit</fullName><default>false</default><label>Admit and Waive Deposit</label></value>
-            <value><fullName>Hold</fullName><default>false</default><label>Hold (need more information)</label></value>
+            <value><fullName>Hold</fullName><default>false</default><label>Hold</label></value>
             <value><fullName>Deny</fullName><default>false</default><label>Deny</label></value>
             <value><fullName>Waive Deposit</fullName><default>false</default><label>Waive Deposit</label></value>
-            <value><fullName>Withdraw or Cancel</fullName><default>false</default><label>Withdraw or Cancel</label></value>
+            <value><fullName>Withdraw or Cancel</fullName><default>false</default><label>Cancel</label></value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>
