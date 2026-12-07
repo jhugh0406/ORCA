@@ -25,7 +25,9 @@ _Kept up to date by Orchestrate from the sessions (last 2026-12-04). Edit it and
 - [`context/environment.md`](context/environment.md) — orgs, sandboxes and connection references
 - [`context/gotchas.md`](context/gotchas.md) — what will bite you
 - [`context/sessions/README.md`](context/sessions/README.md) — one record per session: what each did, decided and left open
-- Decisions in [`context/decisions/`](context/decisions/) (18, newest first):
+- Decisions in [`context/decisions/`](context/decisions/) (22, newest first):
+  - [ADR-022 — Cancellation: Opportunity Canceled (closed), application Canceled; no new statuses](context/decisions/2026-12-07-cancel-sets-opportunity-canceled-and-application-canceled.md)
+  - [ADR-021 — Cancellation closes the application; every outcome emails admission@ozarks.edu; buttons only from Application Complete to Registered](context/decisions/2026-12-07-cancel-email-and-button-stage-rules.md)
   - [ADR-004 — Waive deposit and withdraw/cancel outcomes update the Opportunity on approval](context/decisions/2026-12-04-waive-deposit-and-withdraw-cancel-outcomes-update-the-opport.md)
   - [ADR-010 — Use a custom Director screen flow for the approval step, not a standard Approval Process](context/decisions/2026-12-04-use-a-custom-director-screen-flow-for-the-approval-step-not.md)
   - [ADR-013 — Test Optional rubric scores live on Person Examination (Test Optional record type), not on Decision Request](context/decisions/2026-12-04-test-optional-scores-live-on-person-examination.md)
@@ -38,11 +40,13 @@ _Kept up to date by Orchestrate from the sessions (last 2026-12-04). Edit it and
   - [ADR-017 — Exam picked by Opportunity only; Director approval sets Accepted plus Verification Date](context/decisions/2026-12-04-exam-selection-and-verification-on-approval.md)
   - [ADR-016 — Exam records are not linked to the Individual Application](context/decisions/2026-12-04-exam-records-are-not-linked-to-the-individual-application.md)
   - [Director and outcome rules for admission decisions](context/decisions/2026-12-04-director-and-outcome-rules-for-admission-decisions.md)
+  - [ADR-019 — Deploy the admission decision build to the uozarks--revecast sandbox](context/decisions/2026-12-04-deploy-the-admission-decision-build-to-the-uozarks-revecast.md)
   - [ADR-007 — Decision button goes on all layouts and record types](context/decisions/2026-12-04-decision-button-goes-on-all-layouts-and-record-types.md)
   - [ADR-002 — Counselor requests go to a Pending Director Review step before any Application Decision is created](context/decisions/2026-12-04-counselor-requests-go-to-a-pending-director-review-step-befo.md)
   - [ADR-001 — Build the admission decision flow as an internal screen flow inside Salesforce, not FormAssembly](context/decisions/2026-12-04-build-the-admission-decision-flow-as-an-internal-screen-flow.md)
   - [ADR-018 — Approving sets Accepted status and fills Verification Date on the exam](context/decisions/2026-12-04-approving-sets-accepted-status-and-fills-verification-date-o.md)
   - [ADR-009 — Custom Director screen flow, profile-based access, Director's own requests apply without review](context/decisions/2026-12-04-adr-009-custom-director-flow-profile-access-director-self-requests.md)
   - [ADR-008 — Application Decision records only for Admit, Hold and Deny; remaining design rules](context/decisions/2026-12-04-adr-008-decision-records-only-for-admit-hold-deny-and-remaining-rules.md)
+  - [ADR-020 — Add Joey Hughes to the Admission Director group after deploy](context/decisions/2026-12-04-add-joey-hughes-to-the-admission-director-group-after-deploy.md)
 <!-- /orchestrate:auto-index -->
 

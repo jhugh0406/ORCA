@@ -14,3 +14,5 @@ Things that will bite you on this project. Append; do not delete.
 
 - 2026-12-04: Since ADR-017 the Counselor flow never reuses a Test Optional exam that has no Opportunity link; it creates a new one. Applicants with older unlinked exams therefore get a second exam (and a second "Test Optional Score Report" checklist item from the existing automation).
 - 2026-12-04: Reject also sets the exam's Verification Date (with status Rejected), not only Approve. Change SF_Review_Decision_Request if the date should mean "accepted on" only.
+
+- 2026-12-04: Deployed to uozarks--revecast from feature/admission-decision-request (deploy 0Afh8000000aWqzCAE, 44 components, 18/18 tests); Joey Hughes added to Admission_Director. PR #1 is still unmerged, so main does not yet match the sandbox. Salesforce also gave Decision_Request__c access automatically to admin-type profiles not in the build (uOzarks System Administrator, Integration Administrator, and read on 4 integration-user profiles).
