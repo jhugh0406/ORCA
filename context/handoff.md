@@ -7,24 +7,23 @@ only ever rewrites the block between its markers.
 <!-- Written by Orchestrate at the end of each session. Edits inside this block are
      replaced next session; anything OUTSIDE it is yours and is never touched. -->
 ### Engagement state — 2026-12-07
-**Status:** on track — Cancel fix (Opportunity Canceled, Application Canceled, no Closed step) deployed and flow read back as v3; hand-testing and PR #1 merge sti…
+**Status:** on track — Cancel fix live as flow v3; cancel labels renamed (Cancel, Waive deposit, Hold) and deployed; hand-testing and PR #1 merge still pending
 
 **Done this session**
-- Removed the 'Closed' step from the approval flow after finding no 'Closed' value exists on application Status
-- Check-only validation passed (20 of 20 tests) and deployed to uozarks--revecast
-- Read back the flow: version 3 is active with no 'Closed' step
-- Committed and pushed to feature/admission-decision-request (670a508), updating PR #1
-- Recorded ADR-022, replacing the cancellation part of ADR-021
+- Renamed counselor request labels to Cancel, Waive deposit and Hold, and the Requested Action picklist labels to Hold and Cancel
+- Validated and deployed to uozarks--revecast (2 components, all 38 org tests passed); labels read back from org
+- Pushed commit 700a388 to feature/admission-decision-request, updating PR #1
+- Stored picklist values unchanged, so approval logic and the 4 existing Decision Requests are unaffected
 
 **Open items**
 - Hand-test cancellation: Opportunity Canceled with Cancel Date filled, application Canceled, email received
-- Hand-test the 12 cases in docs/admission-decision-request.md
+- Hand-test the remaining cases in docs/admission-decision-request.md
+- Bell notifications and admission@ozarks.edu emails still show stored values ('Withdraw or Cancel'), not the new labels; user to decide whether to change them
 - Verify Individual Application button bar and Decision Requests related list on both layouts
 - Merge PR #1 to main so main matches the sandbox
 - Decide whether Reject should set exam Verification Date or only approval should
 - Decide whether auto-granted access on admin and integration profiles should be removed
 - Confirm Counselor checkbox interpretation with user (worth 1 point)
-- Redo permissions backup if needed (9272 of 9274 rows captured)
 
 **Decisions**
 - Decision Request is master-detail child of Admissions Individual Application
@@ -42,6 +41,7 @@ only ever rewrites the block between its markers.
 **Next**
 - Hand-test cancellation on a Decision Request (existing sandbox record may be usable)
 - Hand-test the remaining cases in docs/admission-decision-request.md
+- Decide whether to update bell and email messages to the new labels
 - Merge PR #1 to main
 - Resolve Reject Verification Date question
 - Decide on removing auto-granted profile access
@@ -63,14 +63,20 @@ only ever rewrites the block between its markers.
 • Deployed to org: yes — uozarks--revecast · NOT read back from the org: the deploy's result listed no components (run it with --json, and not --async, so Orchestrate can check the org)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Fixed and live in the sandbox. When the Director approves a cancellation now:
-- **Opportunity:** stage goes to **Canceled**, which Salesforce counts as a closed stage, and Cancel Date is filled with the approval date.
-- **Individual Application:** status goes to **Canceled**. Your existing Opportunity flow does this, as it did before this build.
-- **No new statuses:** none were added on Opportunity, Individual Application or Decision Request.
+I've changed all four labels and deployed them to the uozarks--revecast sandbox. I read both changed parts back from the org afterwards and the new labels are there.
 
-**What I found and changed**
-- The previous run's deploy had gone through. Its version of the approval flow set the applications to "Closed". It never added a "Closed" status value to the application, and no application has that status now.
-- I removed the "Closed" step from the approval flow,
+**What Counselors now see**
+
+| Before | Now |
+|---|---|
+| Be cancelled | **Cancel** |
+| Have their deposit waived | **Waive deposit** |
+| Withdrawn (the "withdraw" option for applicants) | **Cancel** |
+| Hold (need more information) | **Hold** |
+
+- **Counselor request screen:** all the choices above are updated. The live version of the flow (version 3) shows only the new labels.
+- **Requested Action field on Decision Request:** the labels now read **Hold** and **Cancel**, so records and list views match the screen.
+- **What stays the same:** only the labels changed. Th
 
 _[summary truncated — see the session record for the full text]_
 <!-- orchestrate:session-state:end -->

@@ -25,7 +25,8 @@ _Kept up to date by Orchestrate from the sessions (last 2026-12-04). Edit it and
 - [`context/environment.md`](context/environment.md) — orgs, sandboxes and connection references
 - [`context/gotchas.md`](context/gotchas.md) — what will bite you
 - [`context/sessions/README.md`](context/sessions/README.md) — one record per session: what each did, decided and left open
-- Decisions in [`context/decisions/`](context/decisions/) (22, newest first):
+- Decisions in [`context/decisions/`](context/decisions/) (23, newest first):
+  - [ADR-023 — Rename decision options to Cancel, Waive deposit and Hold for counselors](context/decisions/2026-12-07-rename-decision-options-to-cancel-waive-deposit-and-hold-for.md)
   - [ADR-022 — Cancellation: Opportunity Canceled (closed), application Canceled; no new statuses](context/decisions/2026-12-07-cancel-sets-opportunity-canceled-and-application-canceled.md)
   - [ADR-021 — Cancellation closes the application; every outcome emails admission@ozarks.edu; buttons only from Application Complete to Registered](context/decisions/2026-12-07-cancel-email-and-button-stage-rules.md)
   - [ADR-004 — Waive deposit and withdraw/cancel outcomes update the Opportunity on approval](context/decisions/2026-12-04-waive-deposit-and-withdraw-cancel-outcomes-update-the-opport.md)

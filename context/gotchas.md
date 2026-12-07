@@ -16,3 +16,5 @@ Things that will bite you on this project. Append; do not delete.
 - 2026-12-04: Reject also sets the exam's Verification Date (with status Rejected), not only Approve. Change SF_Review_Decision_Request if the date should mean "accepted on" only.
 
 - 2026-12-04: Deployed to uozarks--revecast from feature/admission-decision-request (deploy 0Afh8000000aWqzCAE, 44 components, 18/18 tests); Joey Hughes added to Admission_Director. PR #1 is still unmerged, so main does not yet match the sandbox. Salesforce also gave Decision_Request__c access automatically to admin-type profiles not in the build (uOzarks System Administrator, Integration Administrator, and read on 4 integration-user profiles).
+
+- 2026-12-07: Requested Action labels were shortened (Hold, Cancel; screen choices Cancel / Waive deposit / Hold), but the stored values are still `Hold` and `Withdraw or Cancel`. Flow conditions match the stored value, and the bell notifications and admission@ozarks.edu emails merge the stored value, so they still say "Withdraw or Cancel". The flow generator scripts live in the session work folder (gen/), not in the repo.
