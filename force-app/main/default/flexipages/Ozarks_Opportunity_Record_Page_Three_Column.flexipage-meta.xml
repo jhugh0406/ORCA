@@ -7,6 +7,22 @@
                     <name>actionNames</name>
                     <valueList>
                         <valueListItems>
+                            <value>Opportunity.Decision</value>
+                            <visibilityRule>
+                                <booleanFilter>1 OR 2</booleanFilter>
+                            <criteria>
+                                <leftValue>{!Record.StageName}</leftValue>
+                                <operator>EQUAL</operator>
+                                <rightValue>Application Complete</rightValue>
+                            </criteria>
+                            <criteria>
+                                <leftValue>{!Record.StageName}</leftValue>
+                                <operator>EQUAL</operator>
+                                <rightValue>Hold</rightValue>
+                            </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
                             <value>Opportunity.New_Person_Education</value>
                         </valueListItems>
                         <valueListItems>
@@ -24,22 +40,6 @@
                         </valueListItems>
                         <valueListItems>
                             <value>Delete</value>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Opportunity.Decision</value>
-                            <visibilityRule>
-                                <booleanFilter>1 OR 2</booleanFilter>
-                            <criteria>
-                                <leftValue>{!Record.StageName}</leftValue>
-                                <operator>EQUAL</operator>
-                                <rightValue>Application Complete</rightValue>
-                            </criteria>
-                            <criteria>
-                                <leftValue>{!Record.StageName}</leftValue>
-                                <operator>EQUAL</operator>
-                                <rightValue>Hold</rightValue>
-                            </criteria>
-                            </visibilityRule>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>

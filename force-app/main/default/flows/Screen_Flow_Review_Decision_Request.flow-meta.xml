@@ -286,7 +286,7 @@
             <label>Exam Linked</label>
         </rules>
     </decisions>
-    <description>Started from the Review button on a Decision Request or the link in the Director notice. Checks, at start and again just before saving, that the running user is in the Admission_Director group and that the request is still Pending Director Review. The Director approves (runs [Autolaunched]: Apply Decision Request), rejects (request Rejected, exam Verification Status Rejected, no Verification Date) or returns it for editing. Comments are required to reject or return. Runs in system mode. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message: v1, first version.</description>
+    <description>Started from the Review button on a Decision Request or the link in the Director notice. Checks, at start and again just before saving, that the running user is in the Admission_Director group and that the request is still Pending Director Review. The Director approves (runs [Autolaunched]: Apply Decision Request), rejects (request Rejected, exam Verification Status Rejected, no Verification Date) or returns it for editing. Comments are required to reject or return. Runs in system mode. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09): document-received dates removed from the form, because documents are already received by this point; interview date moved to the Test Optional rubric screen.</description>
     <environments>Default</environments>
     <formulas>
         <name>forB_IsDirector</name>
@@ -344,12 +344,6 @@
         <queriedFields>Director_Comments__c</queriedFields>
         <queriedFields>Person_Examination__c</queriedFields>
         <queriedFields>Test_Optional__c</queriedFields>
-        <queriedFields>Recommendation_Letter_1_Received__c</queriedFields>
-        <queriedFields>Recommendation_Letter_2_Received__c</queriedFields>
-        <queriedFields>Academic_Writing_Sample_Received__c</queriedFields>
-        <queriedFields>Community_Service_Received__c</queriedFields>
-        <queriedFields>Extracurricular_Received__c</queriedFields>
-        <queriedFields>Personal_Group_Achievements_Received__c</queriedFields>
         <queriedFields>Interview_Date__c</queriedFields>
         <queriedFields>Opportunity__c</queriedFields>
         <queriedFields>Requested_By__c</queriedFields>
@@ -647,12 +641,12 @@
         </connector>
         <fields>
             <name>RS_Summary</name>
-            <fieldText>&lt;p&gt;&lt;b&gt;{!varR_Request.Name}&lt;/b&gt; for &lt;b&gt;{!Get_Opportunity.Name}&lt;/b&gt; (stage {!Get_Opportunity.StageName})&lt;/p&gt;&lt;p&gt;&lt;b&gt;Requested by:&lt;/b&gt; {!Get_Requester.Name}&lt;/p&gt;&lt;p&gt;&lt;b&gt;Recommended outcome:&lt;/b&gt; {!varR_Request.Requested_Outcome__c}&lt;/p&gt;&lt;p&gt;&lt;b&gt;Rationale:&lt;/b&gt; {!varR_Request.Rationale__c}&lt;/p&gt;&lt;p&gt;&lt;b&gt;Other comments:&lt;/b&gt; {!varR_Request.Counselor_Comments__c}&lt;/p&gt;&lt;p&gt;&lt;b&gt;Documents received:&lt;/b&gt; letter 1 {!varR_Request.Recommendation_Letter_1_Received__c}, letter 2 {!varR_Request.Recommendation_Letter_2_Received__c}, writing sample {!varR_Request.Academic_Writing_Sample_Received__c}, community service {!varR_Request.Community_Service_Received__c}, extracurricular {!varR_Request.Extracurricular_Received__c}, achievements {!varR_Request.Personal_Group_Achievements_Received__c}; interview {!varR_Request.Interview_Date__c}&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;b&gt;{!varR_Request.Name}&lt;/b&gt; for &lt;b&gt;{!Get_Opportunity.Name}&lt;/b&gt; (stage {!Get_Opportunity.StageName})&lt;/p&gt;&lt;p&gt;&lt;b&gt;Requested by:&lt;/b&gt; {!Get_Requester.Name}&lt;/p&gt;&lt;p&gt;&lt;b&gt;Recommended outcome:&lt;/b&gt; {!varR_Request.Requested_Outcome__c}&lt;/p&gt;&lt;p&gt;&lt;b&gt;Rationale:&lt;/b&gt; {!varR_Request.Rationale__c}&lt;/p&gt;&lt;p&gt;&lt;b&gt;Other comments:&lt;/b&gt; {!varR_Request.Counselor_Comments__c}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
             <name>RS_Rubric</name>
-            <fieldText>&lt;p&gt;&lt;b&gt;Test Optional rubric — total {!varR_Exam.Score} of 37&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Academic Rigor: {!varR_Exam.TO_Academic_Rigor__c}&lt;/p&gt;&lt;p&gt;Co-Curricular Activities: {!varR_Exam.TO_Co_Curricular_Activities__c}&lt;/p&gt;&lt;p&gt;Extracurricular Activities: {!varR_Exam.TO_Extracurricular_Activities__c}&lt;/p&gt;&lt;p&gt;Grade Point Average: {!varR_Exam.TO_GPA__c}&lt;/p&gt;&lt;p&gt;Innovation and Creativity: {!varR_Exam.TO_Innovation_Creativity__c}&lt;/p&gt;&lt;p&gt;Personal or Group Achievements: {!varR_Exam.TO_Personal_Group_Achievements__c}&lt;/p&gt;&lt;p&gt;Recommendation: {!varR_Exam.TO_Recommendations__c}&lt;/p&gt;&lt;p&gt;Written Analytical Skills: {!varR_Exam.TO_Written_Analytical_Skills__c}&lt;/p&gt;&lt;p&gt;Written Statement of Purpose: {!varR_Exam.TO_Written_Statement_of_Purpose__c}&lt;/p&gt;&lt;p&gt;Counselor point: {!varR_Exam.TO_Counselor_Point__c}&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;b&gt;Test Optional rubric — total {!varR_Exam.Score} of 37&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Academic Rigor: {!varR_Exam.TO_Academic_Rigor__c}&lt;/p&gt;&lt;p&gt;Co-Curricular Activities: {!varR_Exam.TO_Co_Curricular_Activities__c}&lt;/p&gt;&lt;p&gt;Extracurricular Activities: {!varR_Exam.TO_Extracurricular_Activities__c}&lt;/p&gt;&lt;p&gt;Grade Point Average: {!varR_Exam.TO_GPA__c}&lt;/p&gt;&lt;p&gt;Innovation and Creativity: {!varR_Exam.TO_Innovation_Creativity__c}&lt;/p&gt;&lt;p&gt;Personal or Group Achievements: {!varR_Exam.TO_Personal_Group_Achievements__c}&lt;/p&gt;&lt;p&gt;Recommendation: {!varR_Exam.TO_Recommendations__c}&lt;/p&gt;&lt;p&gt;Written Analytical Skills: {!varR_Exam.TO_Written_Analytical_Skills__c}&lt;/p&gt;&lt;p&gt;Written Statement of Purpose: {!varR_Exam.TO_Written_Statement_of_Purpose__c}&lt;/p&gt;&lt;p&gt;Counselor point: {!varR_Exam.TO_Counselor_Point__c}&lt;/p&gt;&lt;p&gt;Interview date: {!varR_Request.Interview_Date__c}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
