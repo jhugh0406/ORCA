@@ -308,32 +308,288 @@
         </connector>
     </assignments>
     <choices>
-        <name>choice_Score_1</name>
-        <choiceText>1</choiceText>
+        <name>choice_Academic_Rigor_1</name>
+        <choiceText>1 – Easy</choiceText>
         <dataType>Number</dataType>
         <value>
             <numberValue>1</numberValue>
         </value>
     </choices>
     <choices>
-        <name>choice_Score_2</name>
-        <choiceText>2</choiceText>
+        <name>choice_Academic_Rigor_2</name>
+        <choiceText>2 – Moderate</choiceText>
         <dataType>Number</dataType>
         <value>
             <numberValue>2</numberValue>
         </value>
     </choices>
     <choices>
-        <name>choice_Score_3</name>
-        <choiceText>3</choiceText>
+        <name>choice_Academic_Rigor_3</name>
+        <choiceText>3 – Challenging</choiceText>
         <dataType>Number</dataType>
         <value>
             <numberValue>3</numberValue>
         </value>
     </choices>
     <choices>
-        <name>choice_Score_4</name>
-        <choiceText>4</choiceText>
+        <name>choice_Academic_Rigor_4</name>
+        <choiceText>4 – Rigorous</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>4</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Co_Curricular_Activities_1</name>
+        <choiceText>1 – Insufficient</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>1</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Co_Curricular_Activities_2</name>
+        <choiceText>2 – Minimal</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>2</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Co_Curricular_Activities_3</name>
+        <choiceText>3 – Involved</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>3</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Co_Curricular_Activities_4</name>
+        <choiceText>4 – Leadership</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>4</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Extracurricular_Activities_1</name>
+        <choiceText>1 – Insufficient</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>1</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Extracurricular_Activities_2</name>
+        <choiceText>2 – Minimal</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>2</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Extracurricular_Activities_3</name>
+        <choiceText>3 – Involved</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>3</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Extracurricular_Activities_4</name>
+        <choiceText>4 – Leadership</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>4</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Grade_Point_Average_1</name>
+        <choiceText>1 – Below 2.5 GPA</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>1</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Grade_Point_Average_2</name>
+        <choiceText>2 – 2.5 GPA-2.8 GPA</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>2</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Grade_Point_Average_3</name>
+        <choiceText>3 – 2.9 GPA-3.2 GPA</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>3</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Grade_Point_Average_4</name>
+        <choiceText>4 – 3.3 GPA &amp; Above</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>4</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Innovation_Creativity_1</name>
+        <choiceText>1 – Lack Creativity</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>1</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Innovation_Creativity_2</name>
+        <choiceText>2 – Slightly Creative</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>2</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Innovation_Creativity_3</name>
+        <choiceText>3 – Creative</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>3</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Innovation_Creativity_4</name>
+        <choiceText>4 – Extremely Creative</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>4</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Personal_Group_Achievements_1</name>
+        <choiceText>1 – Insufficient</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>1</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Personal_Group_Achievements_2</name>
+        <choiceText>2 – Achiever</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>2</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Personal_Group_Achievements_3</name>
+        <choiceText>3 – Talented</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>3</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Personal_Group_Achievements_4</name>
+        <choiceText>4 – Accomplished</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>4</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Recommendation_1</name>
+        <choiceText>1 – Need Improvement</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>1</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Recommendation_2</name>
+        <choiceText>2 – Acceptable</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>2</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Recommendation_3</name>
+        <choiceText>3 – Good</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>3</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Recommendation_4</name>
+        <choiceText>4 – Excellent</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>4</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Written_Analytical_Skills_1</name>
+        <choiceText>1 – Poor</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>1</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Written_Analytical_Skills_2</name>
+        <choiceText>2 – Average</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>2</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Written_Analytical_Skills_3</name>
+        <choiceText>3 – Good</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>3</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Written_Analytical_Skills_4</name>
+        <choiceText>4 – Excellent</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>4</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Written_Statement_of_Purpose_1</name>
+        <choiceText>1 – Unclear</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>1</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Written_Statement_of_Purpose_2</name>
+        <choiceText>2 – Organized, but not structured well</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>2</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Written_Statement_of_Purpose_3</name>
+        <choiceText>3 – Organized, but not fully developed</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>3</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Written_Statement_of_Purpose_4</name>
+        <choiceText>4 – Written with purpose and clearly defined future goals.</choiceText>
         <dataType>Number</dataType>
         <value>
             <numberValue>4</numberValue>
@@ -664,7 +920,7 @@
             <label>Applied</label>
         </rules>
     </decisions>
-    <description>Started by the Admission Decision button on an Opportunity. A Counselor records the Test Optional rubric (only when Test Optional is checked on the Opportunity, with interview date and interviewer) and a recommended outcome (Admit, Hold or Deny) with a rationale, and submits a Decision Request as Pending Director Review. Rubric scores are saved on the Opportunity's one Test Optional Person Examination (Not Verified). Refuses stages other than Application Complete or Hold, a missing Admissions application, or a request already pending. Reopens a Returned request for editing. Director group members' requests are flagged Applied Without Review and applied after a separate screen (second transaction) by [Autolaunched]: Apply Decision Request. Runs in system mode. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09): document-received dates removed from the form, because documents are already received by this point; interview date moved to the Test Optional rubric screen. Update Message v4 (2026-12-09): rubric scores are picked from a 1-4 list; Interviewed with lists active Admission Staff and Admission Admin users and the Executive Director of Admission.</description>
+    <description>Started by the Admission Decision button on an Opportunity. A Counselor records the Test Optional rubric (only when Test Optional is checked on the Opportunity, with interview date and interviewer) and a recommended outcome (Admit, Hold or Deny) with a rationale, and submits a Decision Request as Pending Director Review. Rubric scores are saved on the Opportunity's one Test Optional Person Examination (Not Verified). Refuses stages other than Application Complete or Hold, a missing Admissions application, or a request already pending. Reopens a Returned request for editing. Director group members' requests are flagged Applied Without Review and applied after a separate screen (second transaction) by [Autolaunched]: Apply Decision Request. Runs in system mode. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09): document-received dates removed from the form, because documents are already received by this point; interview date moved to the Test Optional rubric screen. Update Message v4 (2026-12-09): rubric scores are picked from a 1-4 list; Interviewed with lists active Admission Staff and Admission Admin users and the Executive Director of Admission. Update Message v5 (2026-12-09): each rubric score choice shows the rubric wording (e.g. 3 – Challenging); the stored value is still the number.</description>
     <dynamicChoiceSets>
         <name>recChoice_AdmissionStaff</name>
         <dataType>String</dataType>
@@ -1176,10 +1432,10 @@
         </fields>
         <fields>
             <name>RS_Academic_Rigor</name>
-            <choiceReferences>choice_Score_1</choiceReferences>
-            <choiceReferences>choice_Score_2</choiceReferences>
-            <choiceReferences>choice_Score_3</choiceReferences>
-            <choiceReferences>choice_Score_4</choiceReferences>
+            <choiceReferences>choice_Academic_Rigor_1</choiceReferences>
+            <choiceReferences>choice_Academic_Rigor_2</choiceReferences>
+            <choiceReferences>choice_Academic_Rigor_3</choiceReferences>
+            <choiceReferences>choice_Academic_Rigor_4</choiceReferences>
             <dataType>Number</dataType>
             <defaultValue>
                 <elementReference>varR_Exam.TO_Academic_Rigor__c</elementReference>
@@ -1192,10 +1448,10 @@
         </fields>
         <fields>
             <name>RS_Co_Curricular_Activities</name>
-            <choiceReferences>choice_Score_1</choiceReferences>
-            <choiceReferences>choice_Score_2</choiceReferences>
-            <choiceReferences>choice_Score_3</choiceReferences>
-            <choiceReferences>choice_Score_4</choiceReferences>
+            <choiceReferences>choice_Co_Curricular_Activities_1</choiceReferences>
+            <choiceReferences>choice_Co_Curricular_Activities_2</choiceReferences>
+            <choiceReferences>choice_Co_Curricular_Activities_3</choiceReferences>
+            <choiceReferences>choice_Co_Curricular_Activities_4</choiceReferences>
             <dataType>Number</dataType>
             <defaultValue>
                 <elementReference>varR_Exam.TO_Co_Curricular_Activities__c</elementReference>
@@ -1208,10 +1464,10 @@
         </fields>
         <fields>
             <name>RS_Extracurricular_Activities</name>
-            <choiceReferences>choice_Score_1</choiceReferences>
-            <choiceReferences>choice_Score_2</choiceReferences>
-            <choiceReferences>choice_Score_3</choiceReferences>
-            <choiceReferences>choice_Score_4</choiceReferences>
+            <choiceReferences>choice_Extracurricular_Activities_1</choiceReferences>
+            <choiceReferences>choice_Extracurricular_Activities_2</choiceReferences>
+            <choiceReferences>choice_Extracurricular_Activities_3</choiceReferences>
+            <choiceReferences>choice_Extracurricular_Activities_4</choiceReferences>
             <dataType>Number</dataType>
             <defaultValue>
                 <elementReference>varR_Exam.TO_Extracurricular_Activities__c</elementReference>
@@ -1224,10 +1480,10 @@
         </fields>
         <fields>
             <name>RS_Grade_Point_Average</name>
-            <choiceReferences>choice_Score_1</choiceReferences>
-            <choiceReferences>choice_Score_2</choiceReferences>
-            <choiceReferences>choice_Score_3</choiceReferences>
-            <choiceReferences>choice_Score_4</choiceReferences>
+            <choiceReferences>choice_Grade_Point_Average_1</choiceReferences>
+            <choiceReferences>choice_Grade_Point_Average_2</choiceReferences>
+            <choiceReferences>choice_Grade_Point_Average_3</choiceReferences>
+            <choiceReferences>choice_Grade_Point_Average_4</choiceReferences>
             <dataType>Number</dataType>
             <defaultValue>
                 <elementReference>varR_Exam.TO_GPA__c</elementReference>
@@ -1240,10 +1496,10 @@
         </fields>
         <fields>
             <name>RS_Innovation_Creativity</name>
-            <choiceReferences>choice_Score_1</choiceReferences>
-            <choiceReferences>choice_Score_2</choiceReferences>
-            <choiceReferences>choice_Score_3</choiceReferences>
-            <choiceReferences>choice_Score_4</choiceReferences>
+            <choiceReferences>choice_Innovation_Creativity_1</choiceReferences>
+            <choiceReferences>choice_Innovation_Creativity_2</choiceReferences>
+            <choiceReferences>choice_Innovation_Creativity_3</choiceReferences>
+            <choiceReferences>choice_Innovation_Creativity_4</choiceReferences>
             <dataType>Number</dataType>
             <defaultValue>
                 <elementReference>varR_Exam.TO_Innovation_Creativity__c</elementReference>
@@ -1256,10 +1512,10 @@
         </fields>
         <fields>
             <name>RS_Personal_Group_Achievements</name>
-            <choiceReferences>choice_Score_1</choiceReferences>
-            <choiceReferences>choice_Score_2</choiceReferences>
-            <choiceReferences>choice_Score_3</choiceReferences>
-            <choiceReferences>choice_Score_4</choiceReferences>
+            <choiceReferences>choice_Personal_Group_Achievements_1</choiceReferences>
+            <choiceReferences>choice_Personal_Group_Achievements_2</choiceReferences>
+            <choiceReferences>choice_Personal_Group_Achievements_3</choiceReferences>
+            <choiceReferences>choice_Personal_Group_Achievements_4</choiceReferences>
             <dataType>Number</dataType>
             <defaultValue>
                 <elementReference>varR_Exam.TO_Personal_Group_Achievements__c</elementReference>
@@ -1272,10 +1528,10 @@
         </fields>
         <fields>
             <name>RS_Recommendation</name>
-            <choiceReferences>choice_Score_1</choiceReferences>
-            <choiceReferences>choice_Score_2</choiceReferences>
-            <choiceReferences>choice_Score_3</choiceReferences>
-            <choiceReferences>choice_Score_4</choiceReferences>
+            <choiceReferences>choice_Recommendation_1</choiceReferences>
+            <choiceReferences>choice_Recommendation_2</choiceReferences>
+            <choiceReferences>choice_Recommendation_3</choiceReferences>
+            <choiceReferences>choice_Recommendation_4</choiceReferences>
             <dataType>Number</dataType>
             <defaultValue>
                 <elementReference>varR_Exam.TO_Recommendations__c</elementReference>
@@ -1288,10 +1544,10 @@
         </fields>
         <fields>
             <name>RS_Written_Analytical_Skills</name>
-            <choiceReferences>choice_Score_1</choiceReferences>
-            <choiceReferences>choice_Score_2</choiceReferences>
-            <choiceReferences>choice_Score_3</choiceReferences>
-            <choiceReferences>choice_Score_4</choiceReferences>
+            <choiceReferences>choice_Written_Analytical_Skills_1</choiceReferences>
+            <choiceReferences>choice_Written_Analytical_Skills_2</choiceReferences>
+            <choiceReferences>choice_Written_Analytical_Skills_3</choiceReferences>
+            <choiceReferences>choice_Written_Analytical_Skills_4</choiceReferences>
             <dataType>Number</dataType>
             <defaultValue>
                 <elementReference>varR_Exam.TO_Written_Analytical_Skills__c</elementReference>
@@ -1304,10 +1560,10 @@
         </fields>
         <fields>
             <name>RS_Written_Statement_of_Purpose</name>
-            <choiceReferences>choice_Score_1</choiceReferences>
-            <choiceReferences>choice_Score_2</choiceReferences>
-            <choiceReferences>choice_Score_3</choiceReferences>
-            <choiceReferences>choice_Score_4</choiceReferences>
+            <choiceReferences>choice_Written_Statement_of_Purpose_1</choiceReferences>
+            <choiceReferences>choice_Written_Statement_of_Purpose_2</choiceReferences>
+            <choiceReferences>choice_Written_Statement_of_Purpose_3</choiceReferences>
+            <choiceReferences>choice_Written_Statement_of_Purpose_4</choiceReferences>
             <dataType>Number</dataType>
             <defaultValue>
                 <elementReference>varR_Exam.TO_Written_Statement_of_Purpose__c</elementReference>
