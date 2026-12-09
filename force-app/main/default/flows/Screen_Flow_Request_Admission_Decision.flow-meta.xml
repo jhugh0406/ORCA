@@ -664,7 +664,7 @@
             <label>Applied</label>
         </rules>
     </decisions>
-    <description>Started by the Admission Decision button on an Opportunity. A Counselor records the Test Optional rubric (only when Test Optional is checked on the Opportunity, with interview date and interviewer) and a recommended outcome (Admit, Hold or Deny) with a rationale, and submits a Decision Request as Pending Director Review. Rubric scores are saved on the Opportunity's one Test Optional Person Examination (Not Verified). Refuses stages other than Application Complete or Hold, a missing Admissions application, or a request already pending. Reopens a Returned request for editing. Director group members' requests are flagged Applied Without Review and applied after a separate screen (second transaction) by [Autolaunched]: Apply Decision Request. Runs in system mode. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09): document-received dates removed from the form, because documents are already received by this point; interview date moved to the Test Optional rubric screen. Update Message v4 (2026-12-09): rubric scores are picked from a 1-4 list; Interviewed with lists only active Admission Staff users.</description>
+    <description>Started by the Admission Decision button on an Opportunity. A Counselor records the Test Optional rubric (only when Test Optional is checked on the Opportunity, with interview date and interviewer) and a recommended outcome (Admit, Hold or Deny) with a rationale, and submits a Decision Request as Pending Director Review. Rubric scores are saved on the Opportunity's one Test Optional Person Examination (Not Verified). Refuses stages other than Application Complete or Hold, a missing Admissions application, or a request already pending. Reopens a Returned request for editing. Director group members' requests are flagged Applied Without Review and applied after a separate screen (second transaction) by [Autolaunched]: Apply Decision Request. Runs in system mode. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09): document-received dates removed from the form, because documents are already received by this point; interview date moved to the Test Optional rubric screen. Update Message v4 (2026-12-09): rubric scores are picked from a 1-4 list; Interviewed with lists active Admission Staff and Admission Admin users and the Executive Director of Admission.</description>
     <dynamicChoiceSets>
         <name>recChoice_AdmissionStaff</name>
         <dataType>String</dataType>
@@ -682,6 +682,54 @@
             <operator>EqualTo</operator>
             <value>
                 <elementReference>Get_Admission_Staff_Profile.Id</elementReference>
+            </value>
+        </filters>
+        <object>User</object>
+        <sortField>Name</sortField>
+        <sortOrder>Asc</sortOrder>
+        <valueField>Id</valueField>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <name>recChoice_AdmissionAdmin</name>
+        <dataType>String</dataType>
+        <displayField>Name</displayField>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>ProfileId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Admission_Admin_Profile.Id</elementReference>
+            </value>
+        </filters>
+        <object>User</object>
+        <sortField>Name</sortField>
+        <sortOrder>Asc</sortOrder>
+        <valueField>Id</valueField>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <name>recChoice_Director</name>
+        <dataType>String</dataType>
+        <displayField>Name</displayField>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Director_Member.UserOrGroupId</elementReference>
             </value>
         </filters>
         <object>User</object>
@@ -1006,7 +1054,7 @@
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Rubric_Screen</targetReference>
+            <targetReference>Get_Admission_Admin_Profile</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -1019,6 +1067,50 @@
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Profile</object>
         <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Admission_Admin_Profile</name>
+        <label>Get Admission Admin Profile</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Director_Member</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Admission Admin</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Profile</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Director_Member</name>
+        <label>Get Director Group Member</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Rubric_Screen</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>GroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Director_Group.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>GroupMember</object>
+        <queriedFields>UserOrGroupId</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordRollbacks>
@@ -1249,13 +1341,15 @@
         <fields>
             <name>RS_Interviewer</name>
             <choiceReferences>recChoice_AdmissionStaff</choiceReferences>
+            <choiceReferences>recChoice_AdmissionAdmin</choiceReferences>
+            <choiceReferences>recChoice_Director</choiceReferences>
             <dataType>String</dataType>
             <defaultValue>
                 <elementReference>varR_Exam.TO_Counselor_Interviewer__c</elementReference>
             </defaultValue>
             <fieldText>Interviewed with</fieldText>
             <fieldType>DropdownBox</fieldType>
-            <helpText>Lists active users on the Admission Staff profile.</helpText>
+            <helpText>Lists active users on the Admission Staff and Admission Admin profiles, and the Executive Director of Admission.</helpText>
             <isRequired>false</isRequired>
         </fields>
         <showFooter>true</showFooter>
