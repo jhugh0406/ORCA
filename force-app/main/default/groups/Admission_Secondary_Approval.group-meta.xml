@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Group xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Secondary approvers for admission Decision Requests. Members can approve, reject or return any Counselor's pending request in [Screen Flow]: Review Decision Request, except their own. Not notified of new requests (the Admission_Director group is). Members are data: Amy Zamaripas, Rebecca Willems, Patti Schuh (2026-12-09).</description>
+    <doesIncludeBosses>false</doesIncludeBosses>
+    <name>Admission Secondary Approval</name>
+</Group>

@@ -98,29 +98,6 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Has_Backup_Approver</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>Add_Backup_Approver</name>
-        <label>Set Recipients to Include Backup Approver</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>varT_BellRecipients</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <elementReference>$Record.Requested_By__r.Secondary_Decision_Approver__c</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>varT_UserIds</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <elementReference>$Record.Requested_By__r.Secondary_Decision_Approver__c</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
             <targetReference>Get_Director_Members</targetReference>
         </connector>
     </assignments>
@@ -170,31 +147,6 @@
         </assignmentItems>
     </assignments>
     <decisions>
-        <name>Has_Backup_Approver</name>
-        <label>Does the Requester Have a Backup Approver?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <defaultConnector>
-            <targetReference>Get_Director_Members</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>No Backup Approver</defaultConnectorLabel>
-        <rules>
-            <name>Backup_Approver_Found</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>forB_HasBackupApprover</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Add_Backup_Approver</targetReference>
-            </connector>
-            <label>Backup Approver Found</label>
-        </rules>
-    </decisions>
-    <decisions>
         <name>Has_Members</name>
         <label>Does the Group Have Members?</label>
         <locationX>0</locationX>
@@ -216,14 +168,8 @@
             <label>Members Found</label>
         </rules>
     </decisions>
-    <description>Bell notice and email to the Admission_Director group, and to the requester's Secondary Decision Approver (User field) when one is set, when a Decision Request becomes Pending Director Review (new or resubmitted after Return), with a link to the review flow. Skips requests marked Applied Without Review (a Director's own). Notice failures are caught so they never undo the request. Trigger order 10. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09): also notifies the requester's Secondary Decision Approver (backup reviewer).</description>
+    <description>Bell notice and email to the Admission_Director group when a Decision Request becomes Pending Director Review (new or resubmitted after Return), with a link to the review flow. Skips requests marked Applied Without Review (a Director's own). The Admission_Secondary_Approval group is not notified; its members open pending requests from the Decision Request list or report. Notice failures are caught so they never undo the request. Trigger order 10. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09, group): the Secondary Decision Approver user field was replaced by the Admission_Secondary_Approval group, and notices go to the Director group only. Earlier (2026-12-09): also notified the requester's Secondary Decision Approver.</description>
     <environments>Default</environments>
-    <formulas>
-        <name>forB_HasBackupApprover</name>
-        <description>True when the requester has a Secondary Decision Approver who is someone other than the requester.</description>
-        <dataType>Boolean</dataType>
-        <expression>AND(NOT(ISBLANK({!$Record.Requested_By__r.Secondary_Decision_Approver__c})), NOT({!$Record.Requested_By__r.Secondary_Decision_Approver__c} = {!$Record.Requested_By__c}))</expression>
-    </formulas>
     <formulas>
         <name>forT_Title</name>
         <dataType>String</dataType>
