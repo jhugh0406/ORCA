@@ -68,7 +68,7 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Rubric_Screen</targetReference>
+            <targetReference>Get_Admission_Staff_Profile</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -308,6 +308,38 @@
         </connector>
     </assignments>
     <choices>
+        <name>choice_Score_1</name>
+        <choiceText>1</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>1</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Score_2</name>
+        <choiceText>2</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>2</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Score_3</name>
+        <choiceText>3</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>3</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_Score_4</name>
+        <choiceText>4</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>4</numberValue>
+        </value>
+    </choices>
+    <choices>
         <name>choice_Admit</name>
         <choiceText>Admit</choiceText>
         <dataType>String</dataType>
@@ -502,7 +534,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Rubric_Screen</targetReference>
+                <targetReference>Get_Admission_Staff_Profile</targetReference>
             </connector>
             <label>Exam Found</label>
         </rules>
@@ -632,9 +664,9 @@
             <label>Applied</label>
         </rules>
     </decisions>
-    <description>Started by the Admission Decision button on an Opportunity. A Counselor records the Test Optional rubric (only when Test Optional is checked on the Opportunity, with interview date and interviewer) and a recommended outcome (Admit, Hold or Deny) with a rationale, and submits a Decision Request as Pending Director Review. Rubric scores are saved on the Opportunity's one Test Optional Person Examination (Not Verified). Refuses stages other than Application Complete or Hold, a missing Admissions application, or a request already pending. Reopens a Returned request for editing. Director group members' requests are flagged Applied Without Review and applied after a separate screen (second transaction) by [Autolaunched]: Apply Decision Request. Runs in system mode. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09): document-received dates removed from the form, because documents are already received by this point; interview date moved to the Test Optional rubric screen.</description>
+    <description>Started by the Admission Decision button on an Opportunity. A Counselor records the Test Optional rubric (only when Test Optional is checked on the Opportunity, with interview date and interviewer) and a recommended outcome (Admit, Hold or Deny) with a rationale, and submits a Decision Request as Pending Director Review. Rubric scores are saved on the Opportunity's one Test Optional Person Examination (Not Verified). Refuses stages other than Application Complete or Hold, a missing Admissions application, or a request already pending. Reopens a Returned request for editing. Director group members' requests are flagged Applied Without Review and applied after a separate screen (second transaction) by [Autolaunched]: Apply Decision Request. Runs in system mode. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09): document-received dates removed from the form, because documents are already received by this point; interview date moved to the Test Optional rubric screen. Update Message v4 (2026-12-09): rubric scores are picked from a 1-4 list; Interviewed with lists only active Admission Staff users.</description>
     <dynamicChoiceSets>
-        <name>recChoice_ActiveUsers</name>
+        <name>recChoice_AdmissionStaff</name>
         <dataType>String</dataType>
         <displayField>Name</displayField>
         <filterLogic>and</filterLogic>
@@ -646,10 +678,10 @@
             </value>
         </filters>
         <filters>
-            <field>UserType</field>
+            <field>ProfileId</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>Standard</stringValue>
+                <elementReference>Get_Admission_Staff_Profile.Id</elementReference>
             </value>
         </filters>
         <object>User</object>
@@ -967,6 +999,28 @@
         <sortField>CreatedDate</sortField>
         <sortOrder>Asc</sortOrder>
     </recordLookups>
+    <recordLookups>
+        <name>Get_Admission_Staff_Profile</name>
+        <label>Get Admission Staff Profile</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Rubric_Screen</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Admission Staff</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Profile</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordRollbacks>
         <name>Roll_Back_Apply</name>
         <label>Roll Back Records</label>
@@ -1025,143 +1079,152 @@
         </connector>
         <fields>
             <name>RS_Intro</name>
-            <fieldText>&lt;p&gt;&lt;b&gt;Test Optional rubric for {!Get_Opportunity.Name}&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Score each criterion from 1 (lowest) to 4 (highest). Ticking "Counselor supports admission" adds 1 point. The maximum is 37.&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;b&gt;Test Optional rubric for {!Get_Opportunity.Name}&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Pick a score for each criterion from 1 (lowest) to 4 (highest). Ticking "Counselor supports admission" adds 1 point. The maximum is 37.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
             <name>RS_Academic_Rigor</name>
+            <choiceReferences>choice_Score_1</choiceReferences>
+            <choiceReferences>choice_Score_2</choiceReferences>
+            <choiceReferences>choice_Score_3</choiceReferences>
+            <choiceReferences>choice_Score_4</choiceReferences>
             <dataType>Number</dataType>
             <defaultValue>
                 <elementReference>varR_Exam.TO_Academic_Rigor__c</elementReference>
             </defaultValue>
             <fieldText>Academic Rigor</fieldText>
-            <fieldType>InputField</fieldType>
+            <fieldType>DropdownBox</fieldType>
+            <helpText>Pick a score from 1 (lowest) to 4 (highest).</helpText>
             <isRequired>true</isRequired>
             <scale>0</scale>
-            <validationRule>
-                <errorMessage>Enter a score from 1 to 4.</errorMessage>
-                <formulaExpression>AND({!RS_Academic_Rigor} &gt;= 1, {!RS_Academic_Rigor} &lt;= 4)</formulaExpression>
-            </validationRule>
         </fields>
         <fields>
             <name>RS_Co_Curricular_Activities</name>
+            <choiceReferences>choice_Score_1</choiceReferences>
+            <choiceReferences>choice_Score_2</choiceReferences>
+            <choiceReferences>choice_Score_3</choiceReferences>
+            <choiceReferences>choice_Score_4</choiceReferences>
             <dataType>Number</dataType>
             <defaultValue>
                 <elementReference>varR_Exam.TO_Co_Curricular_Activities__c</elementReference>
             </defaultValue>
             <fieldText>Co-Curricular Activities</fieldText>
-            <fieldType>InputField</fieldType>
+            <fieldType>DropdownBox</fieldType>
+            <helpText>Pick a score from 1 (lowest) to 4 (highest).</helpText>
             <isRequired>true</isRequired>
             <scale>0</scale>
-            <validationRule>
-                <errorMessage>Enter a score from 1 to 4.</errorMessage>
-                <formulaExpression>AND({!RS_Co_Curricular_Activities} &gt;= 1, {!RS_Co_Curricular_Activities} &lt;= 4)</formulaExpression>
-            </validationRule>
         </fields>
         <fields>
             <name>RS_Extracurricular_Activities</name>
+            <choiceReferences>choice_Score_1</choiceReferences>
+            <choiceReferences>choice_Score_2</choiceReferences>
+            <choiceReferences>choice_Score_3</choiceReferences>
+            <choiceReferences>choice_Score_4</choiceReferences>
             <dataType>Number</dataType>
             <defaultValue>
                 <elementReference>varR_Exam.TO_Extracurricular_Activities__c</elementReference>
             </defaultValue>
             <fieldText>Extracurricular Activities</fieldText>
-            <fieldType>InputField</fieldType>
+            <fieldType>DropdownBox</fieldType>
+            <helpText>Pick a score from 1 (lowest) to 4 (highest).</helpText>
             <isRequired>true</isRequired>
             <scale>0</scale>
-            <validationRule>
-                <errorMessage>Enter a score from 1 to 4.</errorMessage>
-                <formulaExpression>AND({!RS_Extracurricular_Activities} &gt;= 1, {!RS_Extracurricular_Activities} &lt;= 4)</formulaExpression>
-            </validationRule>
         </fields>
         <fields>
             <name>RS_Grade_Point_Average</name>
+            <choiceReferences>choice_Score_1</choiceReferences>
+            <choiceReferences>choice_Score_2</choiceReferences>
+            <choiceReferences>choice_Score_3</choiceReferences>
+            <choiceReferences>choice_Score_4</choiceReferences>
             <dataType>Number</dataType>
             <defaultValue>
                 <elementReference>varR_Exam.TO_GPA__c</elementReference>
             </defaultValue>
             <fieldText>Grade Point Average</fieldText>
-            <fieldType>InputField</fieldType>
+            <fieldType>DropdownBox</fieldType>
+            <helpText>Pick a score from 1 (lowest) to 4 (highest).</helpText>
             <isRequired>true</isRequired>
             <scale>0</scale>
-            <validationRule>
-                <errorMessage>Enter a score from 1 to 4.</errorMessage>
-                <formulaExpression>AND({!RS_Grade_Point_Average} &gt;= 1, {!RS_Grade_Point_Average} &lt;= 4)</formulaExpression>
-            </validationRule>
         </fields>
         <fields>
             <name>RS_Innovation_Creativity</name>
+            <choiceReferences>choice_Score_1</choiceReferences>
+            <choiceReferences>choice_Score_2</choiceReferences>
+            <choiceReferences>choice_Score_3</choiceReferences>
+            <choiceReferences>choice_Score_4</choiceReferences>
             <dataType>Number</dataType>
             <defaultValue>
                 <elementReference>varR_Exam.TO_Innovation_Creativity__c</elementReference>
             </defaultValue>
             <fieldText>Innovation and Creativity</fieldText>
-            <fieldType>InputField</fieldType>
+            <fieldType>DropdownBox</fieldType>
+            <helpText>Pick a score from 1 (lowest) to 4 (highest).</helpText>
             <isRequired>true</isRequired>
             <scale>0</scale>
-            <validationRule>
-                <errorMessage>Enter a score from 1 to 4.</errorMessage>
-                <formulaExpression>AND({!RS_Innovation_Creativity} &gt;= 1, {!RS_Innovation_Creativity} &lt;= 4)</formulaExpression>
-            </validationRule>
         </fields>
         <fields>
             <name>RS_Personal_Group_Achievements</name>
+            <choiceReferences>choice_Score_1</choiceReferences>
+            <choiceReferences>choice_Score_2</choiceReferences>
+            <choiceReferences>choice_Score_3</choiceReferences>
+            <choiceReferences>choice_Score_4</choiceReferences>
             <dataType>Number</dataType>
             <defaultValue>
                 <elementReference>varR_Exam.TO_Personal_Group_Achievements__c</elementReference>
             </defaultValue>
             <fieldText>Personal or Group Achievements</fieldText>
-            <fieldType>InputField</fieldType>
+            <fieldType>DropdownBox</fieldType>
+            <helpText>Pick a score from 1 (lowest) to 4 (highest).</helpText>
             <isRequired>true</isRequired>
             <scale>0</scale>
-            <validationRule>
-                <errorMessage>Enter a score from 1 to 4.</errorMessage>
-                <formulaExpression>AND({!RS_Personal_Group_Achievements} &gt;= 1, {!RS_Personal_Group_Achievements} &lt;= 4)</formulaExpression>
-            </validationRule>
         </fields>
         <fields>
             <name>RS_Recommendation</name>
+            <choiceReferences>choice_Score_1</choiceReferences>
+            <choiceReferences>choice_Score_2</choiceReferences>
+            <choiceReferences>choice_Score_3</choiceReferences>
+            <choiceReferences>choice_Score_4</choiceReferences>
             <dataType>Number</dataType>
             <defaultValue>
                 <elementReference>varR_Exam.TO_Recommendations__c</elementReference>
             </defaultValue>
             <fieldText>Recommendation</fieldText>
-            <fieldType>InputField</fieldType>
+            <fieldType>DropdownBox</fieldType>
+            <helpText>Pick a score from 1 (lowest) to 4 (highest).</helpText>
             <isRequired>true</isRequired>
             <scale>0</scale>
-            <validationRule>
-                <errorMessage>Enter a score from 1 to 4.</errorMessage>
-                <formulaExpression>AND({!RS_Recommendation} &gt;= 1, {!RS_Recommendation} &lt;= 4)</formulaExpression>
-            </validationRule>
         </fields>
         <fields>
             <name>RS_Written_Analytical_Skills</name>
+            <choiceReferences>choice_Score_1</choiceReferences>
+            <choiceReferences>choice_Score_2</choiceReferences>
+            <choiceReferences>choice_Score_3</choiceReferences>
+            <choiceReferences>choice_Score_4</choiceReferences>
             <dataType>Number</dataType>
             <defaultValue>
                 <elementReference>varR_Exam.TO_Written_Analytical_Skills__c</elementReference>
             </defaultValue>
             <fieldText>Written Analytical Skills</fieldText>
-            <fieldType>InputField</fieldType>
+            <fieldType>DropdownBox</fieldType>
+            <helpText>Pick a score from 1 (lowest) to 4 (highest).</helpText>
             <isRequired>true</isRequired>
             <scale>0</scale>
-            <validationRule>
-                <errorMessage>Enter a score from 1 to 4.</errorMessage>
-                <formulaExpression>AND({!RS_Written_Analytical_Skills} &gt;= 1, {!RS_Written_Analytical_Skills} &lt;= 4)</formulaExpression>
-            </validationRule>
         </fields>
         <fields>
             <name>RS_Written_Statement_of_Purpose</name>
+            <choiceReferences>choice_Score_1</choiceReferences>
+            <choiceReferences>choice_Score_2</choiceReferences>
+            <choiceReferences>choice_Score_3</choiceReferences>
+            <choiceReferences>choice_Score_4</choiceReferences>
             <dataType>Number</dataType>
             <defaultValue>
                 <elementReference>varR_Exam.TO_Written_Statement_of_Purpose__c</elementReference>
             </defaultValue>
             <fieldText>Written Statement of Purpose</fieldText>
-            <fieldType>InputField</fieldType>
+            <fieldType>DropdownBox</fieldType>
+            <helpText>Pick a score from 1 (lowest) to 4 (highest).</helpText>
             <isRequired>true</isRequired>
             <scale>0</scale>
-            <validationRule>
-                <errorMessage>Enter a score from 1 to 4.</errorMessage>
-                <formulaExpression>AND({!RS_Written_Statement_of_Purpose} &gt;= 1, {!RS_Written_Statement_of_Purpose} &lt;= 4)</formulaExpression>
-            </validationRule>
         </fields>
         <fields>
             <name>RS_Counselor_Supports_Admission</name>
@@ -1185,13 +1248,14 @@
         </fields>
         <fields>
             <name>RS_Interviewer</name>
-            <choiceReferences>recChoice_ActiveUsers</choiceReferences>
+            <choiceReferences>recChoice_AdmissionStaff</choiceReferences>
             <dataType>String</dataType>
             <defaultValue>
                 <elementReference>varR_Exam.TO_Counselor_Interviewer__c</elementReference>
             </defaultValue>
             <fieldText>Interviewed with</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <helpText>Lists active users on the Admission Staff profile.</helpText>
             <isRequired>false</isRequired>
         </fields>
         <showFooter>true</showFooter>
