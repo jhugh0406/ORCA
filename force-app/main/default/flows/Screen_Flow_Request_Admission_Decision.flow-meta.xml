@@ -399,27 +399,6 @@
                     <stringValue>Hold</stringValue>
                 </rightValue>
             </conditions>
-            <conditions>
-                <leftValueReference>Get_Opportunity.StageName</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Accepted</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>Get_Opportunity.StageName</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Deposited</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>Get_Opportunity.StageName</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Registered</stringValue>
-                </rightValue>
-            </conditions>
             <connector>
                 <targetReference>Get_Admissions_Application</targetReference>
             </connector>
@@ -695,7 +674,7 @@
             <label>Applied</label>
         </rules>
     </decisions>
-    <description>Started by the Decision button on an Opportunity. A Counselor records the Test Optional rubric (only when Test Optional is checked), documents, interview and a recommended outcome (Admit, Hold or Deny) with a rationale, and submits a Decision Request as Pending Director Review. Rubric scores are saved on the Opportunity's one Test Optional Person Examination (Not Verified). Refuses stages outside Application Complete to Registered (Denied excluded), a missing Admissions application, or a request already pending. Reopens a Returned request for editing. Director group members' requests are flagged Applied Without Review and applied after a separate screen (second transaction) by [Autolaunched]: Apply Decision Request. Runs in system mode. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message: v1, first version.</description>
+    <description>Started by the Admission Decision button on an Opportunity. A Counselor records the Test Optional rubric (only when Test Optional is checked), documents, interview and a recommended outcome (Admit, Hold or Deny) with a rationale, and submits a Decision Request as Pending Director Review. Rubric scores are saved on the Opportunity's one Test Optional Person Examination (Not Verified). Refuses stages other than Application Complete and Hold, a missing Admissions application, or a request already pending. Reopens a Returned request for editing. Director group members' requests are flagged Applied Without Review and applied after a separate screen (second transaction) by [Autolaunched]: Apply Decision Request. Runs in system mode. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message: v2, stage window narrowed to Application Complete and Hold; button renamed Admission Decision.</description>
     <dynamicChoiceSets>
         <name>recChoice_ActiveUsers</name>
         <dataType>String</dataType>
@@ -1571,7 +1550,7 @@
     <textTemplates>
         <name>textT_StopStage</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>Decision requests can only be made when the Opportunity stage is Application Complete, Hold, Accepted, Deposited or Registered. This Opportunity is at "{!Get_Opportunity.StageName}".</text>
+        <text>Decision requests can only be made when the Opportunity stage is Application Complete or Hold. This Opportunity is at "{!Get_Opportunity.StageName}".</text>
     </textTemplates>
     <textTemplates>
         <name>textT_StopApplication</name>

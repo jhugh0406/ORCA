@@ -114,7 +114,7 @@
             </value>
         </assignmentItems>
     </assignments>
-    <description>Bell notice and email to the Counselor in Requested By when the Director rejects or returns a Decision Request, with the Director's comments. A returned request can be edited and resubmitted from the Decision button. Notice failures are caught so they never undo the review. Trigger order 20. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message: v1, first version.</description>
+    <description>Bell notice and email to the Counselor in Requested By when the Director rejects or returns a Decision Request, with the Director's comments. A returned request can be edited and resubmitted from the Admission Decision button. Notice failures are caught so they never undo the review. Trigger order 20. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message: v1, first version.</description>
     <environments>Default</environments>
     <formulas>
         <name>forT_Title</name>

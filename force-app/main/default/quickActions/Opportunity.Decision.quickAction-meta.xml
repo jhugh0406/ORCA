@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Runs [Screen Flow]: Request Admission Decision so a Counselor can request an admission decision. Works only from Application Complete to Registered (not Denied). Design v4.3.</description>
+    <description>Runs [Screen Flow]: Request Admission Decision so a Counselor can request an admission decision. Works only when the Opportunity stage is Application Complete or Hold. Design v4.3, updated 2026-12-09.</description>
     <flowDefinition>Screen_Flow_Request_Admission_Decision</flowDefinition>
-    <label>Decision</label>
+    <label>Admission Decision</label>
     <optionsCreateFeedItem>false</optionsCreateFeedItem>
     <type>Flow</type>
 </QuickAction>
