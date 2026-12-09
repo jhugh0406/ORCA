@@ -119,7 +119,7 @@
             <name>Not_Director</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>forB_IsDirector</leftValueReference>
+                <leftValueReference>forB_CanReview</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
@@ -128,7 +128,7 @@
             <connector>
                 <targetReference>Set_Stop_Not_Director</targetReference>
             </connector>
-            <label>Not a Director</label>
+            <label>Not a Reviewer</label>
         </rules>
         <rules>
             <name>Not_Pending</name>
@@ -198,7 +198,7 @@
     </decisions>
     <decisions>
         <name>Which_Action</name>
-        <label>What Did the Director Decide?</label>
+        <label>What Did the Reviewer Decide?</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnector>
@@ -286,8 +286,14 @@
             <label>Exam Linked</label>
         </rules>
     </decisions>
-    <description>Started from the Review button on a Decision Request or the link in the Director notice. Checks, at start and again just before saving, that the running user is in the Admission_Director group and that the request is still Pending Director Review. The Director approves (runs [Autolaunched]: Apply Decision Request), rejects (request Rejected, exam Verification Status Rejected, no Verification Date) or returns it for editing. Comments are required to reject or return. Runs in system mode. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09): document-received dates removed from the form, because documents are already received by this point; interview date moved to the Test Optional rubric screen.</description>
+    <description>Started from the Review button on a Decision Request or the link in the Director notice. Checks at start that the running user is in the Admission_Director group or is the requester's Secondary Decision Approver (never for their own request), and, again just before saving, that the request is still Pending Director Review, so only the first reviewer's decision counts. The reviewer approves (runs [Autolaunched]: Apply Decision Request), rejects (request Rejected, exam Verification Status Rejected, no Verification Date) or returns it for editing. Comments are required to reject or return. Runs in system mode. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09, later): the requester's Secondary Decision Approver can also review; wording says reviewer. Earlier (2026-12-09): document-received dates removed from the form, because documents are already received by this point; interview date moved to the Test Optional rubric screen.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>forB_CanReview</name>
+        <description>True when the running user is in the Admission_Director group, or is the requester's Secondary Decision Approver and not the requester.</description>
+        <dataType>Boolean</dataType>
+        <expression>OR({!forB_IsDirector}, AND(NOT(ISBLANK({!Get_Requester_Backup.Secondary_Decision_Approver__c})), {!Get_Requester_Backup.Secondary_Decision_Approver__c} = {!$User.Id}, NOT({!varR_Request.Requested_By__c} = {!$User.Id})))</expression>
+    </formulas>
     <formulas>
         <name>forB_IsDirector</name>
         <dataType>Boolean</dataType>
@@ -377,7 +383,7 @@
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Can_Review</targetReference>
+            <targetReference>Get_Requester_Backup</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -397,6 +403,29 @@
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>GroupMember</object>
         <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Requester_Backup</name>
+        <label>Get Requester's Backup Approver</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Can_Review</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>varR_Request.Requested_By__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Secondary_Decision_Approver__c</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
@@ -809,7 +838,7 @@
     <textTemplates>
         <name>textT_StopNotDirector</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>Only members of the Admission Director group can review decision requests.</text>
+        <text>Only members of the Admission Director group, or the requester's Secondary Decision Approver, can review this decision request. You cannot review your own request.</text>
     </textTemplates>
     <textTemplates>
         <name>textT_StopNotPending</name>

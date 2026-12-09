@@ -3,6 +3,11 @@
     <custom>true</custom>
     <fieldPermissions>
         <editable>false</editable>
+        <field>User.Secondary_Decision_Approver__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
         <field>Decision_Request__c.Individual_Application__c</field>
         <readable>true</readable>
     </fieldPermissions>

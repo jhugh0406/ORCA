@@ -82,7 +82,7 @@
         <customLabel>true</customLabel>
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
-        <label>Director Review</label>
+        <label>Review</label>
         <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>

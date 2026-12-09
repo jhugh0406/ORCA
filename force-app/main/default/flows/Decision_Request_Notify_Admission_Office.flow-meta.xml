@@ -105,7 +105,7 @@
             </value>
         </assignmentItems>
     </assignments>
-    <description>Emails the admission office (Custom Label Admission_Office_Email) when a Decision Request becomes Approved, whether Director-approved or applied without review. Runs on the asynchronous path after the approval is committed, so a failed email cannot undo the decision. If the email fails, emails the address in Custom Label Admission_Decision_Failure_Recipient (Joey Hughes) with the error. Sent from the default sender. Trigger order 30. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message: v1, first version.</description>
+    <description>Emails the admission office (Custom Label Admission_Office_Email) when a Decision Request becomes Approved, whether approved by a reviewer (the Director or the requester's Secondary Decision Approver) or applied without review. Runs on the asynchronous path after the approval is committed, so a failed email cannot undo the decision. If the email fails, emails the address in Custom Label Admission_Decision_Failure_Recipient (Joey Hughes) with the error. Sent from the default sender. Trigger order 30. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09): comments heading names the reviewer, for the backup approver.</description>
     <environments>Default</environments>
     <formulas>
         <name>forT_Subject</name>
@@ -120,7 +120,7 @@
     <formulas>
         <name>forT_ReviewNote</name>
         <dataType>String</dataType>
-        <expression>IF({!$Record.Applied_Without_Review__c}, "Applied without review (submitted by a member of the Director group).", "Director's comments:")</expression>
+        <expression>IF({!$Record.Applied_Without_Review__c}, "Applied without review (submitted by a member of the Director group).", "Reviewer's comments (" &amp; {!$Record.Reviewed_By__r.Name} &amp; "):")</expression>
     </formulas>
     <formulas>
         <name>forT_OpportunityLink</name>
