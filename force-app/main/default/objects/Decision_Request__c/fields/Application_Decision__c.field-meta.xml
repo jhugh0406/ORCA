@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Application_Decision__c</fullName>
+    <businessStatus>Active</businessStatus>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The Application Decision created when this request was approved. Set by Apply Decision Request. Origin: Admission Decision Screen Flow design v4.3 (D01).</description>
+    <inlineHelpText>The Application Decision created on approval.</inlineHelpText>
+    <label>Application Decision</label>
+    <referenceTo>ApplicationDecision</referenceTo>
+    <relationshipLabel>Decision Requests</relationshipLabel>
+    <relationshipName>Admission_Decision_Requests</relationshipName>
+    <required>false</required>
+    <securityClassification>Confidential</securityClassification>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

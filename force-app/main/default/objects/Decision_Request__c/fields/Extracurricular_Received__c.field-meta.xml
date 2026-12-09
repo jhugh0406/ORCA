@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Extracurricular_Received__c</fullName>
+    <businessStatus>Active</businessStatus>
+    <description>Date the extracurricular record was received (Test Optional rubric sheet). Origin: Admission Decision Screen Flow design v4.3 (D01).</description>
+    <inlineHelpText>Date the extracurricular record was received.</inlineHelpText>
+    <label>Extracurricular Received</label>
+    <securityClassification>Confidential</securityClassification>
+    <trackHistory>false</trackHistory>
+    <type>Date</type>
+</CustomField>

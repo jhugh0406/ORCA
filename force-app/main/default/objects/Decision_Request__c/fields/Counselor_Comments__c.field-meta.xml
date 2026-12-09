@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Counselor_Comments__c</fullName>
+    <businessStatus>Active</businessStatus>
+    <description>Optional further comments from the Counselor. Origin: Admission Decision Screen Flow design v4.3 (D01).</description>
+    <inlineHelpText>Any other comments for the Director.</inlineHelpText>
+    <label>Counselor Comments</label>
+    <length>32000</length>
+    <securityClassification>Confidential</securityClassification>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

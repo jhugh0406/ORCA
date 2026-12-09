@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Applied_Without_Review__c</fullName>
+    <businessStatus>Active</businessStatus>
+    <defaultValue>false</defaultValue>
+    <description>Ticked when the submitter is a member of the Admission_Director group, so the request was applied without another person reviewing it. Used by the Applied Without Review report. Origin: Admission Decision Screen Flow design v4.3 (D01).</description>
+    <inlineHelpText>Ticked when a Director submitted the request, so it was applied without review.</inlineHelpText>
+    <label>Applied Without Review</label>
+    <securityClassification>Confidential</securityClassification>
+    <trackHistory>true</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

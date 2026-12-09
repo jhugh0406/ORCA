@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Decision_Date__c</fullName>
+    <businessStatus>Active</businessStatus>
+    <description>Date the request was approved and applied. Set by Apply Decision Request. Origin: Admission Decision Screen Flow design v4.3 (D01).</description>
+    <inlineHelpText>Date the decision was approved.</inlineHelpText>
+    <label>Decision Date</label>
+    <securityClassification>Confidential</securityClassification>
+    <trackHistory>true</trackHistory>
+    <type>Date</type>
+</CustomField>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Interview_Date__c</fullName>
+    <businessStatus>Active</businessStatus>
+    <description>Date of the applicant interview. Origin: Admission Decision Screen Flow design v4.3 (D01).</description>
+    <inlineHelpText>Date the applicant was interviewed.</inlineHelpText>
+    <label>Interview Date</label>
+    <securityClassification>Confidential</securityClassification>
+    <trackHistory>false</trackHistory>
+    <type>Date</type>
+</CustomField>
