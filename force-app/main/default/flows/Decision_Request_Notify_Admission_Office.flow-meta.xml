@@ -105,22 +105,32 @@
             </value>
         </assignmentItems>
     </assignments>
-    <description>Emails the admission office (Custom Label Admission_Office_Email) when a Decision Request becomes Approved, whether approved by a reviewer (the Director or the requester's Secondary Decision Approver) or applied without review. Runs on the asynchronous path after the approval is committed, so a failed email cannot undo the decision. If the email fails, emails the address in Custom Label Admission_Decision_Failure_Recipient (Joey Hughes) with the error. Sent from the default sender. Trigger order 30. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09): comments heading names the reviewer, for the backup approver.</description>
+    <description>Emails the admission office (Custom Label Admission_Office_Email) when a Decision Request becomes Approved, whether approved by a reviewer (the Director or the requester's Secondary Decision Approver) or applied without review. Runs on the asynchronous path after the approval is committed, so a failed email cannot undo the decision. If the email fails, emails the address in Custom Label Admission_Decision_Failure_Recipient (Joey Hughes) with the error. Sent from the default sender. Trigger order 30. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09): comments heading names the reviewer, for the backup approver. Update Message (2026-12-09b): applicant and requester names now read with Get Records (Opportunity, Account, requester, reviewer, Person Examination) instead of cross-object merges, which came out blank; email adds Requester Rationale; subject uses the applicant name.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>forT_ApplicantName</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!Get_Applicant.Name}), "(applicant name not found)", {!Get_Applicant.Name})</expression>
+    </formulas>
+    <formulas>
+        <name>forT_RequesterName</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!Get_Requester.Name}), "(requester not found)", {!Get_Requester.Name})</expression>
+    </formulas>
     <formulas>
         <name>forT_Subject</name>
         <dataType>String</dataType>
-        <expression>"Admission decision approved: " &amp; TEXT({!$Record.Requested_Outcome__c}) &amp; " for " &amp; {!$Record.Opportunity__r.Name}</expression>
+        <expression>"Admission decision approved: " &amp; TEXT({!$Record.Requested_Outcome__c}) &amp; " for " &amp; {!forT_ApplicantName}</expression>
     </formulas>
     <formulas>
         <name>forT_ScoreLine</name>
         <dataType>String</dataType>
-        <expression>IF({!$Record.Test_Optional__c}, "Rubric total score: " &amp; TEXT({!$Record.Person_Examination__r.Score}) &amp; " of 37", "Rubric total score: not Test Optional")</expression>
+        <expression>IF({!$Record.Test_Optional__c}, "Rubric total score: " &amp; TEXT({!Get_Person_Examination.Score}) &amp; " of 37", "Rubric total score: not Test Optional")</expression>
     </formulas>
     <formulas>
         <name>forT_ReviewNote</name>
         <dataType>String</dataType>
-        <expression>IF({!$Record.Applied_Without_Review__c}, "Applied without review (submitted by a member of the Director group).", "Reviewer's comments (" &amp; {!$Record.Reviewed_By__r.Name} &amp; "):")</expression>
+        <expression>IF({!$Record.Applied_Without_Review__c}, "Applied without review (submitted by a member of the Director group).", "Reviewer's comments (" &amp; {!Get_Reviewer.Name} &amp; "):")</expression>
     </formulas>
     <formulas>
         <name>forT_OpportunityLink</name>
@@ -148,6 +158,122 @@
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Opportunity</name>
+        <label>Get Opportunity</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Applicant</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Opportunity__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <queriedFields>AccountId</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Applicant</name>
+        <label>Get Applicant</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Requester</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Opportunity.AccountId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Requester</name>
+        <label>Get Requester</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Reviewer</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Requested_By__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Reviewer</name>
+        <label>Get Reviewer</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Person_Examination</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Reviewed_By__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Person_Examination</name>
+        <label>Get Person Examination</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Send_Office_Email</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Person_Examination__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>PersonExamination</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Score</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <start>
         <locationX>0</locationX>
         <locationY>0</locationY>
@@ -157,7 +283,7 @@
         <recordTriggerType>Update</recordTriggerType>
         <scheduledPaths>
             <connector>
-                <targetReference>Send_Office_Email</targetReference>
+                <targetReference>Get_Opportunity</targetReference>
             </connector>
             <pathType>AsyncAfterCommit</pathType>
         </scheduledPaths>
@@ -169,11 +295,14 @@
         <isViewedAsPlainText>true</isViewedAsPlainText>
         <text>An admission decision has been approved and applied.
 
-Applicant: {!$Record.Opportunity__r.Account.Name}
+Applicant Name: {!forT_ApplicantName}
 Outcome: {!$Record.Requested_Outcome__c}
 Approval date: {!$Record.Decision_Date__c}
 {!forT_ScoreLine}
-Requested by: {!$Record.Requested_By__r.Name}
+Requester Name: {!forT_RequesterName}
+
+Requester Rationale:
+{!$Record.Rationale__c}
 
 {!forT_ReviewNote}
 {!$Record.Director_Comments__c}
@@ -186,7 +315,8 @@ Decision Request: {!$Record.Name}</text>
         <isViewedAsPlainText>true</isViewedAsPlainText>
         <text>The admission office email for an approved decision could not be sent. The decision itself was applied. Please tell the office by hand.
 
-Applicant: {!$Record.Opportunity__r.Account.Name}
+Applicant Name: {!forT_ApplicantName}
+Requester Name: {!forT_RequesterName}
 Outcome: {!$Record.Requested_Outcome__c}
 Decision Request: {!$Record.Name} (Id {!$Record.Id})
 Opportunity: {!forT_OpportunityLink}
