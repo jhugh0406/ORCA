@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opportunity__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The applicant Opportunity this Test Optional rubric belongs to. Set by Screen_Flow_Request_Admission_Decision together with Test Optional Opportunity Key (kept in step by Person_Examination_Update_Person_Examination_Fields), which allows only one Test Optional exam per Opportunity. Read-only to users. Origin: Admission Decision Request build (ADR-013, ADR-014, ADR-136).</description>
+    <inlineHelpText>The applicant Opportunity this Test Optional rubric was scored for. Set by the decision request.</inlineHelpText>
+    <label>Opportunity</label>
+    <referenceTo>Opportunity</referenceTo>
+    <relationshipLabel>Test Optional Exams</relationshipLabel>
+    <relationshipName>Test_Optional_Exams</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>
