@@ -646,7 +646,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Get_Admissions_Application</targetReference>
+                <targetReference>Get_Admissions_Record_Type</targetReference>
             </connector>
             <label>Stage Open</label>
         </rules>
@@ -920,7 +920,7 @@
             <label>Applied</label>
         </rules>
     </decisions>
-    <description>Started by the Admission Decision button on an Opportunity. A Counselor records the Test Optional rubric (only when Test Optional is checked on the Opportunity, with interview date and interviewer) and a recommended outcome (Admit, Hold or Deny) with a rationale, and submits a Decision Request as Pending Director Review. Rubric scores are saved on the Opportunity's one Test Optional Person Examination (Not Verified). Refuses stages other than Application Complete or Hold, a missing Admissions application, or a request already pending. Reopens a Returned request for editing. Director group members' requests are flagged Applied Without Review and applied after a separate screen (second transaction) by [Autolaunched]: Apply Decision Request. Runs in system mode. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09): document-received dates removed from the form, because documents are already received by this point; interview date moved to the Test Optional rubric screen. Update Message v4 (2026-12-09): rubric scores are picked from a 1-4 list; Interviewed with lists active Admission Staff and Admission Admin users and the Executive Director of Admission. Update Message v5 (2026-12-09): each rubric score choice shows the rubric wording (e.g. 3 – Challenging); the stored value is still the number.</description>
+    <description>Started by the Admission Decision button on an Opportunity. A Counselor records the Test Optional rubric (only when Test Optional is checked on the Opportunity, with interview date and interviewer) and a recommended outcome (Admit, Hold or Deny) with a rationale, and submits a Decision Request as Pending Director Review. Rubric scores are saved on the Opportunity's one Test Optional Person Examination (Not Verified). Refuses stages other than Application Complete or Hold, a missing Admissions application, or a request already pending. Reopens a Returned request for editing. Director group members' requests are flagged Applied Without Review and applied after a separate screen (second transaction) by [Autolaunched]: Apply Decision Request. Runs in system mode. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09): document-received dates removed from the form, because documents are already received by this point; interview date moved to the Test Optional rubric screen. Update Message v4 (2026-12-09): rubric scores are picked from a 1-4 list; Interviewed with lists active Admission Staff and Admission Admin users and the Executive Director of Admission. Update Message v5 (2026-12-09): each rubric score choice shows the rubric wording (e.g. 3 – Challenging); the stored value is still the number. Update Message v6 (2026-12-10): the Admissions application is found by the Admissions record type of Individual Application instead of Category.</description>
     <dynamicChoiceSets>
         <name>recChoice_AdmissionStaff</name>
         <dataType>String</dataType>
@@ -1101,6 +1101,36 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <description>Finds the Admissions record type of Individual Application by its API name, so the application lookup does not depend on a hard-coded record type Id.</description>
+        <name>Get_Admissions_Record_Type</name>
+        <label>Get Admissions Record Type</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Admissions_Application</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>IndividualApplication</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Admissions</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Admissions_Application</name>
         <label>Get Admissions Application</label>
         <locationX>0</locationX>
@@ -1118,10 +1148,10 @@
             </value>
         </filters>
         <filters>
-            <field>Category</field>
+            <field>RecordTypeId</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>Admissions</stringValue>
+                <elementReference>Get_Admissions_Record_Type.Id</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
