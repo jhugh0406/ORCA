@@ -30,7 +30,8 @@ _Kept up to date by Orchestrate from the sessions (last 2026-12-10). Edit it and
 - [`context/environment.md`](context/environment.md) — orgs, sandboxes and connection references
 - [`context/gotchas.md`](context/gotchas.md) — what will bite you
 - [`context/sessions/README.md`](context/sessions/README.md) — one record per session: what each did, decided and left open
-- Decisions in [`context/decisions/`](context/decisions/) (145, newest first):
+- Decisions in [`context/decisions/`](context/decisions/) (151, newest first):
+  - [Test Optional exam gets Examination Date and Source on submit](context/decisions/2026-12-10-test-optional-exam-date-and-source-on-submit.md)
   - [ADR-141 — Reset the admission decision branch to the zip replay only](context/decisions/2026-12-10-reset-the-admission-decision-branch-to-the-zip-replay-only.md)
   - [Reset the admission decision branch to the zip replay only](context/decisions/2026-12-10-reset-admission-decision-branch-to-zip-replay.md)
   - [ADR-139 — Request flow admits only the Admission profiles and System Administrator, and the Admission profiles lose direct create](context/decisions/2026-12-10-request-flow-admits-only-the-admission-profiles-and-system-a.md)
@@ -40,12 +41,17 @@ _Kept up to date by Orchestrate from the sessions (last 2026-12-10). Edit it and
   - [ADR-086 — Look up the Admissions record type by name in the Request Admission Decision flow](context/decisions/2026-12-10-look-up-the-admissions-record-type-by-name-in-the-request-ad.md)
   - [ADR-137 — Lock submitted decision requests against any edit, including by admins](context/decisions/2026-12-10-lock-submitted-decision-requests-against-any-edit-including.md)
   - [ADR-087 — Keep the admission decision work on a feature branch until it is ready to publish](context/decisions/2026-12-10-keep-the-admission-decision-work-on-a-feature-branch-until-i.md)
+  - [ADR-150 — Keep auto-accept as a separate review track from auto-admit](context/decisions/2026-12-10-keep-auto-accept-as-a-separate-review-track-from-auto-admit.md)
   - [ADR-142 — Do not open a pull request for this build yet; hold it in the session copy (superseded)](context/decisions/2026-12-10-do-not-open-a-pull-request-for-this-build-yet-hold-it-in-the.md)
   - [ADR-136 — Correct the exam field description so it names the current flows](context/decisions/2026-12-10-correct-the-exam-field-description-so-it-names-the-current-f.md)
   - [ADR-133 — Bring the admission decision branch in by replaying its commits onto main](context/decisions/2026-12-10-bring-the-admission-decision-branch-in-by-replaying-its-comm.md)
+  - [ADR-149 — Auto-admit flows are not to be activated for JLC students without sign-off](context/decisions/2026-12-10-auto-admit-flows-are-not-to-be-activated-for-jlc-students-wi.md)
   - [ADR-138 — Apply stops unless the approver is the Director, or a Secondary approver who is not the requester](context/decisions/2026-12-10-apply-stops-unless-the-approver-is-the-director-or-a-seconda.md)
   - [ADR-145 — Apply none of Glendon's ac3e080 fixes to the ORCA branch or the sandbox](context/decisions/2026-12-10-apply-none-of-glendons-ac3e080-fixes.md)
   - [Add the sandbox-only admission decision parts to the feature branch](context/decisions/2026-12-10-add-sandbox-only-parts-to-admission-decision-branch.md)
+  - [ADR-147 — Add Joey Hughes to Admission_Director through a reviewed script, not by hand in production](context/decisions/2026-12-10-add-joey-hughes-to-admission-director-through-a-reviewed-scr.md)
+  - [ADR-146 — Activate the six decision flows only after a separate, reviewed step, not in the quick deploy (superseded)](context/decisions/2026-12-10-activate-the-six-decision-flows-only-after-a-separate-review.md)
+  - [ADR-148 — Activate the six decision flows in production through the approved separate deploy](context/decisions/2026-12-10-activate-the-six-decision-flows-in-production-through-the-ap.md)
   - [Deploy v4.3 to the sandbox, script-test on 4 applicants, report in Admission Reports](context/decisions/2026-12-09-v43-deploy-script-test-report-folder.md)
   - [ADR-059 — v4.3: Admission Admin gets Counselor access; office-email failures go to Joey Hughes](context/decisions/2026-12-09-v43-admission-admin-counselor-access-failure-email-to-joey.md)
   - [ADR-057 — v4.2: Counselor access on Admission Staff and Admission Exec; Decision button excludes Denied (superseded)](context/decisions/2026-12-09-v42-counselor-profiles-and-denied-excluded.md)
@@ -137,12 +143,6 @@ _Kept up to date by Orchestrate from the sessions (last 2026-12-10). Edit it and
   - [ADR-022 — Opportunity-level duplicate guard, alert to admission@ozarks.edu](context/decisions/2026-12-02-opportunity-level-duplicate-guard-and-alert-recipient.md)
   - [ADR-040 — Keep the email alert level unchanged while deploying the flow](context/decisions/2026-12-02-keep-the-email-alert-level-unchanged-while-deploying-the-flo.md)
   - [ADR-019 — Email alert on flow failure, and a Contact-level duplicate guard](context/decisions/2026-12-02-email-alert-on-failure-and-contact-level-duplicate-guard.md)
-  - [ADR-023 — Duplicate guard for Cumulative GPA records is Opportunity-level, not Contact-level](context/decisions/2026-12-02-duplicate-guard-for-cumulative-gpa-records-is-opportunity-le.md)
-  - [ADR-044 — Decline the production deploy of the Cumulative GPA flow for now](context/decisions/2026-12-02-decline-the-production-deploy-of-the-cumulative-gpa-flow-for.md)
-  - [ADR-041 — Cumulative GPA flow checks on every save; sandbox test run approved](context/decisions/2026-12-02-cumulative-gpa-flow-checks-on-every-save-and-sandbox-test-run.md)
-  - [ADR-042 — Approve bulk deletion of ZZ GPA Test records in the uozarks--revecast sandbox](context/decisions/2026-12-02-approve-bulk-deletion-of-zz-gpa-test-records-in-the-uozarks.md)
-  - [ADR-021 — Add a Contact-level duplicate guard for Cumulative GPA records (superseded)](context/decisions/2026-12-02-add-a-contact-level-duplicate-guard-for-cumulative-gpa-recor.md)
-  - [ADR-007 — Use Identifier for the term and keep Degree name as Cumulative GPA (superseded)](context/decisions/2026-11-19-use-identifier-for-the-term-and-keep-degree-name-as-cumulati.md)
-  - …and 33 earlier decisions in `context/decisions/`
+  - …and 39 earlier decisions in `context/decisions/`
 <!-- /orchestrate:auto-index -->
 

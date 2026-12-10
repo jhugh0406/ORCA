@@ -145,3 +145,21 @@ _Added automatically by Orchestrate when the turn finished._
 - Read-only review of PR #2 (feature/admission-decision-v4 into main in jhugh0406/ORCA), focused on Secondary Approval, Notify Director v7, Review Decision Request v8 and Request Admission Decision v6, with findings ordered by risk
 
 _Added automatically by Orchestrate when the turn finished._
+
+## 2026-12-10
+
+- Bring the admission decision process into Salesforce as an internal screen flow, replacing the FormAssembly form, so decisions, reviews and notifications stay in one place
+
+_Added automatically by Orchestrate when the turn finished._
+
+## 2026-12-10
+
+- Determine whether allowing JLC students to auto-admit has repercussions
+
+_Added automatically by Orchestrate when the turn finished._
+
+## 2026-12-10
+
+- Review the live auto-accept flows, the v5 draft and the scheduler setup for risks, without changing the org
+
+_Added automatically by Orchestrate when the turn finished._
