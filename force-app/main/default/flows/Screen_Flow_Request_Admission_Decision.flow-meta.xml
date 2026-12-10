@@ -168,6 +168,20 @@
             </value>
         </assignmentItems>
         <assignmentItems>
+            <assignToReference>varR_Exam.ExaminationDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>forDT_ExamDateFromInterview</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varR_Exam.Source__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>HST</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
             <assignToReference>varR_Request.Interview_Date__c</assignToReference>
             <operator>Assign</operator>
             <value>
@@ -920,7 +934,7 @@
             <label>Applied</label>
         </rules>
     </decisions>
-    <description>Started by the Admission Decision button on an Opportunity. A Counselor records the Test Optional rubric (only when Test Optional is checked on the Opportunity, with interview date and interviewer) and a recommended outcome (Admit, Hold or Deny) with a rationale, and submits a Decision Request as Pending Director Review. Rubric scores are saved on the Opportunity's one Test Optional Person Examination (Not Verified). Refuses stages other than Application Complete or Hold, a missing Admissions application, or a request already pending. Reopens a Returned request for editing. Director group members' requests are flagged Applied Without Review and applied after a separate screen (second transaction) by [Autolaunched]: Apply Decision Request. Runs in system mode. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09): document-received dates removed from the form, because documents are already received by this point; interview date moved to the Test Optional rubric screen. Update Message v4 (2026-12-09): rubric scores are picked from a 1-4 list; Interviewed with lists active Admission Staff and Admission Admin users and the Executive Director of Admission. Update Message v5 (2026-12-09): each rubric score choice shows the rubric wording (e.g. 3 – Challenging); the stored value is still the number. Update Message v6 (2026-12-10): the Admissions application is found by the Admissions record type of Individual Application instead of Category.</description>
+    <description>Started by the Admission Decision button on an Opportunity. A Counselor records the Test Optional rubric (only when Test Optional is checked on the Opportunity, with interview date and interviewer) and a recommended outcome (Admit, Hold or Deny) with a rationale, and submits a Decision Request as Pending Director Review. Rubric scores are saved on the Opportunity's one Test Optional Person Examination (Not Verified). Refuses stages other than Application Complete or Hold, a missing Admissions application, or a request already pending. Reopens a Returned request for editing. Director group members' requests are flagged Applied Without Review and applied after a separate screen (second transaction) by [Autolaunched]: Apply Decision Request. Runs in system mode. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09): document-received dates removed from the form, because documents are already received by this point; interview date moved to the Test Optional rubric screen. Update Message v4 (2026-12-09): rubric scores are picked from a 1-4 list; Interviewed with lists active Admission Staff and Admission Admin users and the Executive Director of Admission. Update Message v5 (2026-12-09): each rubric score choice shows the rubric wording (e.g. 3 – Challenging); the stored value is still the number. Update Message v6 (2026-12-10): the Admissions application is found by the Admissions record type of Individual Application instead of Category. Update Message v7 (2026-12-10): on submit the Test Optional exam gets Examination Date = Interview Date and Source = High School Transcript.</description>
     <dynamicChoiceSets>
         <name>recChoice_AdmissionStaff</name>
         <dataType>String</dataType>
@@ -994,6 +1008,12 @@
         <valueField>Id</valueField>
     </dynamicChoiceSets>
     <environments>Default</environments>
+    <formulas>
+        <description>Interview date as a date and time at 17:00 GMT (midday Central), matching existing Test Optional exams, so Examination Date and Examination Date Only show the same day. Blank when no interview date is entered.</description>
+        <name>forDT_ExamDateFromInterview</name>
+        <dataType>DateTime</dataType>
+        <expression>IF(ISBLANK({!RS_Interview_Date}), NULL, DATETIMEVALUE(TEXT({!RS_Interview_Date}) &amp; &quot; 17:00:00&quot;))</expression>
+    </formulas>
     <formulas>
         <name>forB_IsDirector</name>
         <dataType>Boolean</dataType>
