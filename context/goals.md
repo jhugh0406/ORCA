@@ -139,3 +139,9 @@ _Added automatically by Orchestrate when the turn finished._
 - Bring admission decisions into Salesforce so that the record, review and notifications sit in one place, replacing the outside form
 
 _Added automatically by Orchestrate when the turn finished._
+
+## 2026-12-10
+
+- Read-only review of PR #2 (feature/admission-decision-v4 into main in jhugh0406/ORCA), focused on Secondary Approval, Notify Director v7, Review Decision Request v8 and Request Admission Decision v6, with findings ordered by risk
+
+_Added automatically by Orchestrate when the turn finished._

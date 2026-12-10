@@ -10,7 +10,7 @@ only ever rewrites the block between its markers.
 **Status:** blocked — ━━ Build status (auto-checked from tool results — deploy = sf CLI exit, not runtime effect) ━━ • Code committed: yes (branch feature/admiss…
 
 **Done this session**
-- ━━ Build status (auto-checked from tool results — deploy = sf CLI exit, not runtime effect) ━━ • Code committed: yes (branch feature/admission-decision-v4) • Pushed to GitHub: yes • Validated (sf deploy validate): NOT verified • Deployed t…
+- ━━ Build status (auto-checked from tool results — deploy = sf CLI exit, not runtime effect) ━━ • Code committed: yes (branch feature/admission-decision-v4) • Pushed to GitHub: yes • Validated (sf deploy validate): yes • Deployed to org: no…
 
 **Open items**
 - PR #15 review of Screen_Flow_Review_Decision_Request (v8) and Screen_Flow_Request_Admission_Decision (v6) not yet performed
@@ -61,20 +61,17 @@ only ever rewrites the block between its markers.
 ━━ Build status (auto-checked from tool results — deploy = sf CLI exit, not runtime effect) ━━
 • Code committed: yes (branch feature/admission-decision-v4)
 • Pushed to GitHub: yes
-• Validated (sf deploy validate): NOT verified
+• Validated (sf deploy validate): yes
 • Deployed to org: no deploy in this session run — if an earlier run deployed, verify in the target org
 Next: open/refresh the PR → review → merge to main → run a Deploy session to ship. This work is NOT live yet.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-The pull request is open in ORCA as **[PR #2](https://github.com/jhugh0406/ORCA/pull/2)**, from `feature/admission-decision-v4` into `main`.
+PR #2 now has all three parts you asked for, so the missing Director group no longer blocks a production deploy. I pushed one commit, **32a26d0**, to `feature/admission-decision-v4` and confirmed that GitHub's copy of the branch now ends at that commit.
 
-**Checked on GitHub afterwards**
-- The branch `feature/admission-decision-v4` is now on GitHub at `93d7baf`. It has all 15 commits with their original IDs, and it was up to date with `main` before the push.
-- PR #2 is open and GitHub reports it can merge cleanly. Nothing has been merged, and nothing in the sandbox or in Glendon's repository changed.
-- I recorded "ORCA is the main home" as a decision in the project notes. It replaces the earlier "hold it" decision.
-
-**Not in ORCA yet.** The PR description lists these so reviewers can see them:
-- Glendon's fixes f
+**What I added (copied from the sandbox)**
+- **Admission_Director group.** Joey's membership is data, not code, so it doesn't travel with the group. I added the script the group's description mentions, `scripts/apex/addAdmissionDirectorMember.apex`. It was never in the repo before. Run it once after deploying; running it again does no harm.
+- **PersonExamination.Opportunity__c** with its access on the five profiles:
+  - Admin, Admission Admin, Admission Exec a
 
 _[summary truncated — see the session record for the full text]_
 <!-- orchestrate:session-state:end -->

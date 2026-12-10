@@ -30,7 +30,7 @@ _Kept up to date by Orchestrate from the sessions (last 2026-12-10). Edit it and
 - [`context/environment.md`](context/environment.md) — orgs, sandboxes and connection references
 - [`context/gotchas.md`](context/gotchas.md) — what will bite you
 - [`context/sessions/README.md`](context/sessions/README.md) — one record per session: what each did, decided and left open
-- Decisions in [`context/decisions/`](context/decisions/) (144, newest first):
+- Decisions in [`context/decisions/`](context/decisions/) (145, newest first):
   - [ADR-141 — Reset the admission decision branch to the zip replay only](context/decisions/2026-12-10-reset-the-admission-decision-branch-to-the-zip-replay-only.md)
   - [Reset the admission decision branch to the zip replay only](context/decisions/2026-12-10-reset-admission-decision-branch-to-zip-replay.md)
   - [ADR-139 — Request flow admits only the Admission profiles and System Administrator, and the Admission profiles lose direct create](context/decisions/2026-12-10-request-flow-admits-only-the-admission-profiles-and-system-a.md)
@@ -44,6 +44,7 @@ _Kept up to date by Orchestrate from the sessions (last 2026-12-10). Edit it and
   - [ADR-136 — Correct the exam field description so it names the current flows](context/decisions/2026-12-10-correct-the-exam-field-description-so-it-names-the-current-f.md)
   - [ADR-133 — Bring the admission decision branch in by replaying its commits onto main](context/decisions/2026-12-10-bring-the-admission-decision-branch-in-by-replaying-its-comm.md)
   - [ADR-138 — Apply stops unless the approver is the Director, or a Secondary approver who is not the requester](context/decisions/2026-12-10-apply-stops-unless-the-approver-is-the-director-or-a-seconda.md)
+  - [ADR-145 — Apply none of Glendon's ac3e080 fixes to the ORCA branch or the sandbox](context/decisions/2026-12-10-apply-none-of-glendons-ac3e080-fixes.md)
   - [Add the sandbox-only admission decision parts to the feature branch](context/decisions/2026-12-10-add-sandbox-only-parts-to-admission-decision-branch.md)
   - [Deploy v4.3 to the sandbox, script-test on 4 applicants, report in Admission Reports](context/decisions/2026-12-09-v43-deploy-script-test-report-folder.md)
   - [ADR-059 — v4.3: Admission Admin gets Counselor access; office-email failures go to Joey Hughes](context/decisions/2026-12-09-v43-admission-admin-counselor-access-failure-email-to-joey.md)
@@ -142,7 +143,6 @@ _Kept up to date by Orchestrate from the sessions (last 2026-12-10). Edit it and
   - [ADR-042 — Approve bulk deletion of ZZ GPA Test records in the uozarks--revecast sandbox](context/decisions/2026-12-02-approve-bulk-deletion-of-zz-gpa-test-records-in-the-uozarks.md)
   - [ADR-021 — Add a Contact-level duplicate guard for Cumulative GPA records (superseded)](context/decisions/2026-12-02-add-a-contact-level-duplicate-guard-for-cumulative-gpa-recor.md)
   - [ADR-007 — Use Identifier for the term and keep Degree name as Cumulative GPA (superseded)](context/decisions/2026-11-19-use-identifier-for-the-term-and-keep-degree-name-as-cumulati.md)
-  - [ADR-017 — Trigger the Cumulative GPA flow on Opportunity when Applicant Date is first filled in](context/decisions/2026-11-19-trigger-the-cumulative-gpa-flow-on-opportunity-when-applican.md)
-  - …and 32 earlier decisions in `context/decisions/`
+  - …and 33 earlier decisions in `context/decisions/`
 <!-- /orchestrate:auto-index -->
 
