@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Office_Email</name>
+        <label>Send Email to Admission Office</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <faultConnector>
+            <targetReference>Set_Failure_Reason</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>$Label.Admission_Office_Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>forT_Subject</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>textT_OfficeBody</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Send_Failure_Email</name>
+        <label>Send Failure Email</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <faultConnector>
+            <targetReference>Set_Failure_Email_Failed</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>$Label.Admission_Decision_Failure_Recipient</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <stringValue>Admission office email failed</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>textT_FailureBody</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+    </actionCalls>
+    <apiVersion>65.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Set_Failure_Reason</name>
+        <label>Set Failure Reason</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varT_FailureReason</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Send_Failure_Email</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Failure_Email_Failed</name>
+        <label>Set Failure Email Failed to True</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varB_FailureEmailFailed</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Emails the admission office (Custom Label Admission_Office_Email) when a Decision Request becomes Approved, whether approved by a reviewer (the Director or the requester's Secondary Decision Approver) or applied without review. Runs on the asynchronous path after the approval is committed, so a failed email cannot undo the decision. If the email fails, emails the address in Custom Label Admission_Decision_Failure_Recipient (Joey Hughes) with the error. Sent from the default sender. Trigger order 30. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09): comments heading names the reviewer, for the backup approver. Update Message (2026-12-09b): applicant and requester names now read with Get Records (Opportunity, Account, requester, reviewer, Person Examination) instead of cross-object merges, which came out blank; email adds Requester Rationale; subject uses the applicant name.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>forT_ApplicantName</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!Get_Applicant.Name}), "(applicant name not found)", {!Get_Applicant.Name})</expression>
+    </formulas>
+    <formulas>
+        <name>forT_RequesterName</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!Get_Requester.Name}), "(requester not found)", {!Get_Requester.Name})</expression>
+    </formulas>
+    <formulas>
+        <name>forT_Subject</name>
+        <dataType>String</dataType>
+        <expression>"Admission decision approved: " &amp; TEXT({!$Record.Requested_Outcome__c}) &amp; " for " &amp; {!forT_ApplicantName}</expression>
+    </formulas>
+    <formulas>
+        <name>forT_ScoreLine</name>
+        <dataType>String</dataType>
+        <expression>IF({!$Record.Test_Optional__c}, "Rubric total score: " &amp; TEXT({!Get_Person_Examination.Score}) &amp; " of 37", "Rubric total score: not Test Optional")</expression>
+    </formulas>
+    <formulas>
+        <name>forT_ReviewNote</name>
+        <dataType>String</dataType>
+        <expression>IF({!$Record.Applied_Without_Review__c}, "Applied without review (submitted by a member of the Director group).", "Reviewer's comments (" &amp; {!Get_Reviewer.Name} &amp; "):")</expression>
+    </formulas>
+    <formulas>
+        <name>forT_OpportunityLink</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Api.Partner_Server_URL_260}, FIND("/services", {!$Api.Partner_Server_URL_260})) &amp; {!$Record.Opportunity__c}</expression>
+    </formulas>
+    <interviewLabel>[Decision Request]: Notify Admission Office {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>[Decision Request]: Notify Admission Office</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Opportunity</name>
+        <label>Get Opportunity</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Applicant</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Opportunity__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <queriedFields>AccountId</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Applicant</name>
+        <label>Get Applicant</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Requester</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Opportunity.AccountId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Requester</name>
+        <label>Get Requester</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Reviewer</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Requested_By__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Reviewer</name>
+        <label>Get Reviewer</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Person_Examination</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Reviewed_By__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Person_Examination</name>
+        <label>Get Person Examination</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Send_Office_Email</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Person_Examination__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>PersonExamination</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Score</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterFormula>TEXT({!$Record.Status__c}) = "Approved"</filterFormula>
+        <object>Decision_Request__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <scheduledPaths>
+            <connector>
+                <targetReference>Get_Opportunity</targetReference>
+            </connector>
+            <pathType>AsyncAfterCommit</pathType>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>textT_OfficeBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>An admission decision has been approved and applied.
+
+Applicant Name: {!forT_ApplicantName}
+Outcome: {!$Record.Requested_Outcome__c}
+Approval date: {!$Record.Decision_Date__c}
+{!forT_ScoreLine}
+Requester Name: {!forT_RequesterName}
+
+Requester Rationale:
+{!$Record.Rationale__c}
+
+{!forT_ReviewNote}
+{!$Record.Director_Comments__c}
+
+Opportunity: {!forT_OpportunityLink}
+Decision Request: {!$Record.Name}</text>
+    </textTemplates>
+    <textTemplates>
+        <name>textT_FailureBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>The admission office email for an approved decision could not be sent. The decision itself was applied. Please tell the office by hand.
+
+Applicant Name: {!forT_ApplicantName}
+Requester Name: {!forT_RequesterName}
+Outcome: {!$Record.Requested_Outcome__c}
+Decision Request: {!$Record.Name} (Id {!$Record.Id})
+Opportunity: {!forT_OpportunityLink}
+
+Error: {!varT_FailureReason}</text>
+    </textTemplates>
+    <triggerOrder>30</triggerOrder>
+    <variables>
+        <name>varT_FailureReason</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varB_FailureEmailFailed</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
+</Flow>

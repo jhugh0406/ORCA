@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Requested_Outcome__c</fullName>
+    <businessStatus>Active</businessStatus>
+    <description>The outcome the Counselor recommends. Only Admit, Hold and Deny are supported; "need more info" is Hold. Origin: Admission Decision Screen Flow design v4.3 (D01).</description>
+    <inlineHelpText>Admit, Hold or Deny. Use Hold when more information is needed.</inlineHelpText>
+    <label>Requested Outcome</label>
+    <securityClassification>Confidential</securityClassification>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Admit</fullName>
+                <default>false</default>
+                <label>Admit</label>
+            </value>
+            <value>
+                <fullName>Hold</fullName>
+                <default>false</default>
+                <label>Hold</label>
+            </value>
+            <value>
+                <fullName>Deny</fullName>
+                <default>false</default>
+                <label>Deny</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

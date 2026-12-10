@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Runs [Screen Flow]: Review Decision Request so the Director can approve, reject or return this request. The flow checks Director group membership and Pending status. Design v4.3.</description>
+    <flowDefinition>Screen_Flow_Review_Decision_Request</flowDefinition>
+    <label>Review</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

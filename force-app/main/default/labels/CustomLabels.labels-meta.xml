@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Admission_Decision_Failure_Recipient</fullName>
+        <categories>Admission Decision</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Admission decision email failure recipient</shortDescription>
+        <value>jhughes@ozarks.edu</value>
+    </labels>
+    <labels>
+        <fullName>Admission_Office_Email</fullName>
+        <categories>Admission Decision</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Admission office email for approved decisions</shortDescription>
+        <value>admission@ozarks.edu</value>
+    </labels>
+</CustomLabels>

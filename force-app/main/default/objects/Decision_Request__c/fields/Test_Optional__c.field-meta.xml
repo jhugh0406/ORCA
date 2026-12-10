@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Test_Optional__c</fullName>
+    <businessStatus>Active</businessStatus>
+    <defaultValue>false</defaultValue>
+    <description>Copy of the Opportunity Test Optional checkbox at submission. Controls whether rubric data is expected. Origin: Admission Decision Screen Flow design v4.3 (D01).</description>
+    <inlineHelpText>Copied from the Opportunity when the request was submitted.</inlineHelpText>
+    <label>Test Optional</label>
+    <securityClassification>Confidential</securityClassification>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>
