@@ -106,7 +106,7 @@
         </value>
     </choices>
     <decisions>
-        <description>Cancel guard: a Cancel request is reviewed only in [Screen Flow]: Cancel Director Review, so it never reaches [Autolaunched]: Apply Decision Request.</description>
+        <description>Cancel guard: a Cancel request goes straight into [Screen Flow]: Cancel Director Review (run here as a subflow), so it never reaches [Autolaunched]: Apply Decision Request.</description>
         <name>Is_Cancel_Request</name>
         <label>Is This a Cancel Request?</label>
         <locationX>0</locationX>
@@ -126,7 +126,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Cancel_Stop_Screen</targetReference>
+                <targetReference>Run_Cancel_Director_Review</targetReference>
             </connector>
             <label>Cancel Request</label>
         </rules>
@@ -311,14 +311,8 @@
             <label>Reject</label>
         </rules>
     </decisions>
-    <description>Started from the Review button on a Decision Request or the link in the Director notice. Checks at start that the running user is in the Admission_Director group, or in the Admission_Secondary_Approval group and not the requester, and, again just before saving, that the request is still Pending Director Review, so only the first reviewer&apos;s decision counts. The reviewer approves (runs [Autolaunched]: Apply Decision Request), rejects (request Rejected, exam Verification Status Rejected, no Verification Date) or returns it for editing. Comments are required to reject or return. Runs in system mode. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09, group): the Secondary Decision Approver user field was replaced by the Admission_Secondary_Approval group; its members can review any Counselor&apos;s request except their own. Earlier (2026-12-09, fix): backup approver check compares 18-character Ids, so the Secondary Decision Approver is no longer turned away. Earlier (2026-12-09, later): the requester&apos;s Secondary Decision Approver can also review; wording says reviewer. Earlier (2026-12-09): document-received dates removed from the form, because documents are already received by this point; interview date moved to the Test Optional rubric screen. Update Message (2026-12-16, Cancel): a request with Requested Outcome Cancel stops at the start and links to [Screen Flow]: Cancel Director Review, so it never reaches the Apply flow.</description>
+    <description>Started from the Review button on a Decision Request or the link in the Director notice. Checks at start that the running user is in the Admission_Director group, or in the Admission_Secondary_Approval group and not the requester, and, again just before saving, that the request is still Pending Director Review, so only the first reviewer&apos;s decision counts. The reviewer approves (runs [Autolaunched]: Apply Decision Request), rejects (request Rejected, exam Verification Status Rejected, no Verification Date) or returns it for editing. Comments are required to reject or return. Runs in system mode. Origin: Admission Decision Screen Flow design v4.3 (D01). Update Message (2026-12-09, group): the Secondary Decision Approver user field was replaced by the Admission_Secondary_Approval group; its members can review any Counselor&apos;s request except their own. Earlier (2026-12-09, fix): backup approver check compares 18-character Ids, so the Secondary Decision Approver is no longer turned away. Earlier (2026-12-09, later): the requester&apos;s Secondary Decision Approver can also review; wording says reviewer. Earlier (2026-12-09): document-received dates removed from the form, because documents are already received by this point; interview date moved to the Test Optional rubric screen. Update Message (2026-12-16, Cancel review): a request with Requested Outcome Cancel now opens [Screen Flow]: Cancel Director Review directly (as a subflow) instead of a stop screen with a link, so it never reaches the Apply flow.</description>
     <environments>Default</environments>
-    <formulas>
-        <description>Link to [Screen Flow]: Cancel Director Review for this request.</description>
-        <name>forT_CancelReviewLink</name>
-        <dataType>String</dataType>
-        <expression>LEFT({!$Api.Partner_Server_URL_260}, FIND(&quot;/services&quot;, {!$Api.Partner_Server_URL_260})) &amp; &quot;flow/Screen_Flow_Cancel_Director_Review?recordId=&quot; &amp; {!recordId}</expression>
-    </formulas>
     <formulas>
         <description>True when the running user is in the Admission_Director group, or is in the Admission_Secondary_Approval group and is not the requester (secondary approvers cannot review their own requests). Ids are compared with CASESAFEID because $User.Id is 15 characters inside a flow formula and lookup values are 18.</description>
         <name>forB_CanReview</name>
@@ -715,22 +709,6 @@
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
-        <name>Cancel_Stop_Screen</name>
-        <label>Use the Cancel Review</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <fields>
-            <name>CSS_Message</name>
-            <fieldText>&lt;p&gt;{!varR_Request.Name} is a Cancel request. Cancel requests are reviewed in the Cancel review screen, not here.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;{!forT_CancelReviewLink}&quot; target=&quot;_blank&quot;&gt;Open the Cancel review&lt;/a&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
         <name>Apply_Error_Screen</name>
         <label>Decision Not Applied</label>
         <locationX>0</locationX>
@@ -857,6 +835,20 @@
         </connector>
     </start>
     <status>Active</status>
+    <subflows>
+        <description>Cancel requests: runs the Cancel review screens here, so the Review button opens the Cancel review directly.</description>
+        <name>Run_Cancel_Director_Review</name>
+        <label>Run Cancel Director Review</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <flowName>Screen_Flow_Cancel_Director_Review</flowName>
+        <inputAssignments>
+            <name>recordId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
     <subflows>
         <name>Apply_Decision</name>
         <label>Apply Decision Request</label>

@@ -31,3 +31,8 @@ Goal: build the Cancel process per ADR-001..019 (D01 itself not reachable; spec 
   - T3: re-running the apply step on the Approved request was refused, nothing changed
   - Transaction rolled back by the final forced error; no records saved, no email sent
 - Not tested: the two screen flows' screens, the Director self-apply path, the notify emails and bell, and the button visibility on the pages (need a click-through in the sandbox)
+
+## Review — Review button for Cancel requests (2026-12-16)
+- [x] Review Decision Request: Cancel requests now run Cancel Director Review as a subflow (no stop screen / link)
+- [x] Validated and deployed to uozarks--revecast (0Afh8000000earBCAQ); v10 Active, read back from the org
+- [ ] Click-through test of the Review button on a Cancel request
