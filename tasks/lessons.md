@@ -1,0 +1,1 @@
+- Quick action descriptions are capped at 255 characters; a longer one fails the validate and drags down every FlexiPage that references the action.
