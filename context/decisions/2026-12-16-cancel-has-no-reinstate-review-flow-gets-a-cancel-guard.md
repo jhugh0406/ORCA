@@ -1,6 +1,6 @@
 # ADR-015 — Cancel has no reinstate; Review flow gets a Cancel guard
 
-**Date:** 2026-12-16 · **Status:** Accepted
+**Date:** 2026-12-16 · **Status:** Superseded by ADR-025 (2026-12-16-review-button-on-a-cancel-request-opens-the-cancel-review-sc.md)
 **Deciders:** Joseph Hughes · **Supersedes:** ADR-014 (2026-12-16-cancel-has-no-reinstate-and-needs-a-review-flow-guard.md)
 
 ## Context

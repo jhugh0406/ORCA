@@ -7,15 +7,16 @@ only ever rewrites the block between its markers.
 <!-- Written by Orchestrate at the end of each session. Edits inside this block are
      replaced next session; anything OUTSIDE it is yours and is never touched. -->
 ### Engagement state — 2026-12-16
-**Status:** at risk — Cancel built and pushed to feature/cancel-request (PR #3); logic tested in sandbox; UI/email untested; deploy read-back still open
+**Status:** at risk — Cancel review fix deployed and pushed (PR #3); flow v10 active; Cancel review screens and emails still untested in sandbox
 
 **Done this session**
-- Committed and pushed feature/cancel-request (37 files) and opened PR #3 into main
-- Rolled-back sandbox test passed: Apply Decision Request refuses Cancel requests; Cancel apply step sets stage Canceled, Cancel Date, request Approved, no Application Decision created; re-run refused
-- Confirmed the Cancel picklist value and both apply flows exist in uozarks--revecast
+- Changed Review Decision Request flow to run Cancel Director Review screens inline for Cancel requests, removing the stop screen and link
+- Check-only then real deploy to uozarks--revecast succeeded (1 of 1 component, no errors)
+- Pulled flow back from org: version 10 Active, version 9 retired, live version calls Cancel Director Review and has no stop screen
+- Committed and pushed to feature/cancel-request as 97bc9ae; PR #3 updated
 
 **Open items**
-- Read back Cancel components in uozarks--revecast with a --json, non-async deploy check
+- Click Review on a Cancel request in sandbox to confirm the Cancel review screens open as expected
 - Click-through test of Cancel Request and Cancel Director Review screens
 - Test Director's own-request path, bell and emails, and Cancel button visibility by stage
 - Review and merge PR #3
@@ -30,16 +31,17 @@ only ever rewrites the block between its markers.
 - Cancel requires Director approval via its own review screen (Approve or Reject only)
 - Director's own Cancel requests skip approval but still email Ozarks Admission
 - Cancel apply step sets stage to Canceled, sets Cancel Date, marks request Approved
+- Review Decision Request flow runs Cancel Director Review inline for Cancel requests (replaces stop screen with link)
 - Director notification for Cancel is bell and email, linking to Cancel review screen (ADR-016)
 - Cancel email wording confirmed; rubric score line stays out (ADR-019)
 
 **Blockers**
-- Owner approval of the rolled-back test is no longer needed: the test has already run and passed
+- None
 
 **Next**
-- Review and merge PR #3 to main, then run a Deploy session to ship
-- Read back Cancel components in uozarks--revecast to confirm the deploy
+- Click Review on a Cancel request in uozarks--revecast to verify the inline Cancel review screens
 - Click through Cancel screens, bell, emails and button visibility in sandbox
+- Review and merge PR #3 to main, then run a Deploy session to ship
 - Resolve overlap with PR #2 before merging the second one
 - Confirm v4 reinstate decision for Cancel and remaining open owner items
 
@@ -55,16 +57,20 @@ only ever rewrites the block between its markers.
 ━━ Build status (auto-checked from tool results — deploy = sf CLI exit, not runtime effect) ━━
 • Code committed: yes (branch feature/cancel-request)
 • Pushed to GitHub: yes
-• Validated (sf deploy validate): NOT verified
-• Deployed to org: no deploy in this session run — if an earlier run deployed, verify in the target org
-Next: open/refresh the PR → review → merge to main → run a Deploy session to ship. This work is NOT live yet.
+• Validated (sf deploy validate): yes
+• Deployed to org: yes — uozarks--revecast · NOT read back from the org: the deploy's result listed no components (run it with --json, and not --async, so Orchestrate can check the org)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-**The test passed: the Cancel logic works in the uozarks--revecast sandbox. Nothing was saved, because the script ends by forcing an error that undoes everything.** I then committed and pushed the build and opened [PR #3](https://github.com/jhugh0406/ORCA/pull/3), the last step of the plan you approved.
+I've made the change. In the uozarks--revecast sandbox, the Review button on a Cancel request now opens the Cancel review screens (Approve or Reject) straight away. The stop screen with a link is gone.
 
-**What the test did** (on Opportunity "2026SP - Sandra Kwanning", stage Application Complete):
-- **Test 1, the safety check on the existing Apply Decision Request flow: passed.** It refused the Cancel request ("This is a Cancel request… no Application Decision was created"). The request stayed Pending Director Review and no Application Decisions were created.
-- **Test 2, the new Cancel apply step: passed.** 
+**What changed**
+- **The Review Decision Request flow** checks whether the request is a Cancel. If it is, the flow runs the Cancel Director Review screens inside itself, so the Director never has to click through a second time. Cancel requests still never reach the Apply Decision Request flow.
+- **The old stop screen and its link were removed.**
+
+**How I checked it**
+- The check-only deploy passed, then the real deploy succeeded: 1 of 1 component, no errors.
+- I pulled the flow back from the org:
+  - Version 10 is **Active** and version 9 is ret
 
 _[summary truncated — see the session record for the full text]_
 <!-- orchestrate:session-state:end -->
