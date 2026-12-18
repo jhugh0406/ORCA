@@ -16,3 +16,15 @@ _Added automatically by Orchestrate when the turn finished._
 - Deliver a Cancel process from Application Submitted onward with Director approval, notifications and a reinstate path, documented in a change brief
 
 _Added automatically by Orchestrate when the turn finished._
+
+## 2026-12-18
+
+- Joseph Hughes has tested the Cancel flow in the sandbox; the tested paths are not yet confirmed in the session
+
+_Added automatically by Orchestrate when the turn finished._
+
+## 2026-12-18
+
+- Let Secondary Approval group members approve Cancel requests, except their own, alongside Directors
+
+_Added automatically by Orchestrate when the turn finished._

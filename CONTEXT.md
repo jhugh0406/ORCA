@@ -25,7 +25,10 @@ _Kept up to date by Orchestrate from the sessions (last 2026-12-08). Edit it and
 - [`context/environment.md`](context/environment.md) — orgs, sandboxes and connection references
 - [`context/gotchas.md`](context/gotchas.md) — what will bite you
 - [`context/sessions/README.md`](context/sessions/README.md) — one record per session: what each did, decided and left open
-- Decisions in [`context/decisions/`](context/decisions/) (25, newest first):
+- Decisions in [`context/decisions/`](context/decisions/) (28, newest first):
+  - [ADR-026 — Director-group check and secondary approvers are required before Cancel approval](context/decisions/2026-12-18-director-group-check-and-secondary-approvers-are-required-be.md)
+  - [ADR-028 — Cancel secondary approvers, first notice and reminder timing](context/decisions/2026-12-18-cancel-secondary-approvers-and-reminder.md)
+  - [ADR-027 — Build a notification for Cancel requests stuck in Pending Director Review](context/decisions/2026-12-18-build-a-notification-for-cancel-requests-stuck-in-pending-di.md)
   - [ADR-025 — Review button on a Cancel request opens the Cancel review screens directly](context/decisions/2026-12-16-review-button-on-a-cancel-request-opens-the-cancel-review-sc.md)
   - [ADR-017 — Director approval step for Cancel sends a bell and an email](context/decisions/2026-12-16-director-approval-step-for-cancel-sends-a-bell-and-an-email.md)
   - [ADR-023 — Deploy the Cancel build to the uozarks--revecast sandbox](context/decisions/2026-12-16-deploy-the-cancel-build-to-the-uozarks-revecast-sandbox.md)
