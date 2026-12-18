@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Runs [Screen Flow]: Cancel Request so a Counselor can ask the Director to cancel this Opportunity. Shown from Applicant to Registered; the flow checks the stage again. Cancel change 2026-12-16 (ADR-012, ADR-020); label renamed 2026-12-18.</description>
+    <flowDefinition>Screen_Flow_Cancel_Request</flowDefinition>
+    <label>Cancel Opportunity</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Runs the Screen_Flow_New_Person_Examination screen flow to add a Person Examination to the person on this record. Sets Account and Contact from the record&apos;s Person Account.</description>
+    <flowDefinition>Screen_Flow_New_Person_Examination</flowDefinition>
+    <label>New Person Examination</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

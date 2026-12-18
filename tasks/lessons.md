@@ -1,0 +1,2 @@
+- Quick action descriptions are capped at 255 characters; a longer one fails the validate and drags down every FlexiPage that references the action.
+- 2026-12-18: Chatter Free users cannot be public group members ("invalid user or group"); test users in Admission groups need Standard Platform User (2 spare licences). Opportunity test data needs Academic_Term__c because [Opportunity] Update Opportunity Fields overwrites CloseDate with the term start date. Scheduled flow startTime "07:00:00.000Z" in metadata ran as 7:00 AM org time (CronTrigger NextFireTime 13:00 UTC).
