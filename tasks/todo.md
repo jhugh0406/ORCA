@@ -36,3 +36,21 @@ Goal: build the Cancel process per ADR-001..019 (D01 itself not reachable; spec 
 - [x] Review Decision Request: Cancel requests now run Cancel Director Review as a subflow (no stop screen / link)
 - [x] Validated and deployed to uozarks--revecast (0Afh8000000earBCAQ); v10 Active, read back from the org
 - [ ] Click-through test of the Review button on a Cancel request
+
+## 2026-12-18 — Secondary approvers + stuck-request reminder (ADR-026/027/028)
+- [x] Apply Cancel Request: approver must be a Director, or a secondary approver who is not the requester; group-missing and fault handling
+- [x] Cancel Director Review: secondary approvers can review (not own requests); stop when a group is missing; fault paths on lookups
+- [x] Cancel Request: fault paths on lookups; stop when Director group missing; wording mentions secondary approvers
+- [x] New [Scheduled]: Cancel Request Pending Reminder — daily, Cancel requests Pending Director Review > 1 day, bell + email to Directors and Secondary Approvers
+- [x] Apex test class CancelRequestFlowsTest (Director self-apply, secondary approve, secondary own refused, non-approver refused, reject path)
+- [x] Quick action label "Cancel Opportunity"
+- [x] Validate, deploy to uozarks--revecast, read back, commit + push feature/cancel-request
+- Notify Director unchanged: first notice stays Directors only (answer 2026-12-18)
+
+## Review — secondary approvers + reminder (2026-12-18)
+- Validate 0Afh8000000fJJfCAM: 6/6 components, 7/7 CancelRequestFlowsTest methods passed; quick deploy 0Afh8000000fJptCAE Succeeded 6/6
+- Read back: Apply Cancel Request v2, Cancel Director Review v2, Cancel Request v2 Active (v1 of each Obsolete = rollback point); Scheduled reminder v1 Active; CronTrigger WAITING, next 2026-12-19T13:00Z (7:00 AM Central); quick action label "Cancel Opportunity"; ApexClass Active
+- Tests cover: Director self-apply; secondary approves counselor request; secondary approves Director's pending request; secondary refused on own request; counselor and blank approver refused; 20 requests rejected in bulk (Notify Counselor runs, nothing canceled, apply refuses Rejected); Apply Decision Request refuses Cancel
+- Not tested: screens of the 2 screen flows (cannot run from Apex), the reminder flow (scheduled flows cannot be started from Apex; 0 pending Cancel requests today), bell/email delivery
+- Changed from plan: "second secondary approver" test replaced by "secondary approves a Director's request" because only 2 Salesforce Platform licences are spare; group-missing stop fires when EITHER group is missing (review + apply), Director group only (request)
+- Not done here: compare changed flows against production (needs a Diff session with both orgs)

@@ -66,6 +66,22 @@
         </connector>
     </assignments>
     <assignments>
+        <name>Set_Stop_Group_Missing</name>
+        <label>Set Stop Message to Group Missing</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varT_StopMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>textT_StopGroupMissing</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Stop_Screen</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Set_Stop_Not_Pending</name>
         <label>Set Stop Message to Not Pending</label>
         <locationX>0</locationX>
@@ -107,10 +123,32 @@
         </defaultConnector>
         <defaultConnectorLabel>Can Review</defaultConnectorLabel>
         <rules>
+            <name>Group_Missing</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Director_Group.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Secondary_Group.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Stop_Group_Missing</targetReference>
+            </connector>
+            <label>Group Missing</label>
+        </rules>
+        <rules>
             <name>Not_Director</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>forB_IsDirector</leftValueReference>
+                <leftValueReference>forB_CanReview</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
@@ -119,7 +157,7 @@
             <connector>
                 <targetReference>Set_Stop_Not_Director</targetReference>
             </connector>
-            <label>Not a Director</label>
+            <label>Not an Approver</label>
         </rules>
         <rules>
             <name>Not_Cancel</name>
@@ -204,7 +242,7 @@
     </decisions>
     <decisions>
         <name>Which_Action</name>
-        <label>What Did the Director Decide?</label>
+        <label>What Did the Reviewer Decide?</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnector>
@@ -227,8 +265,14 @@
             <label>Approve</label>
         </rules>
     </decisions>
-    <description>Started from the link in the Director notice (bell and email) for a Cancel request, or from a Decision Request record. Only members of the Admission_Director group can review. Stops unless the request is a Cancel and is Pending Director Review; checks the status again just before saving, so only the first decision counts. The Director approves (runs [Autolaunched]: Apply Cancel Request: stage Canceled, Cancel Date, request Approved, no Application Decision) or rejects (request Rejected with comments; [Decision Request]: Notify Counselor tells the requester). Comments are required to reject. There is no Return option. Runs in system mode. Origin: Cancel change (ADR-013, ADR-015, ADR-017). Update Message: v1, first version (2026-12-16).</description>
+    <description>Started from the link in the Director notice (bell and email) for a Cancel request, or from a Decision Request record. Members of the Admission_Director group can review, and so can members of the Admission_Secondary_Approval group except on requests they raised themselves; stops if either group cannot be found. Stops unless the request is a Cancel and is Pending Director Review; checks the status again just before saving, so only the first decision counts. The reviewer approves (runs [Autolaunched]: Apply Cancel Request: stage Canceled, Cancel Date, request Approved, no Application Decision) or rejects (request Rejected with comments; [Decision Request]: Notify Counselor tells the requester). Comments are required to reject. There is no Return option. Runs in system mode. Origin: Cancel change (ADR-013, ADR-015, ADR-017, ADR-026, ADR-028). Update Message (2026-12-18, v2): Admission_Secondary_Approval members can review (not their own requests); group-missing stop; fault paths on every lookup. v1 (2026-12-16): first version, Directors only.</description>
     <environments>Default</environments>
+    <formulas>
+        <description>True when the running user is in the Admission_Director group, or is in the Admission_Secondary_Approval group and is not the requester (secondary approvers cannot review their own requests). Same rule as [Screen Flow]: Review Decision Request. Ids are compared with CASESAFEID because $User.Id is 15 characters inside a flow formula and lookup values are 18.</description>
+        <name>forB_CanReview</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!forB_IsDirector}, AND(NOT(ISBLANK({!Get_Secondary_Membership.Id})), NOT(CASESAFEID({!varR_Request.Requested_By__c}) = CASESAFEID({!$User.Id}))))</expression>
+    </formulas>
     <formulas>
         <name>forB_IsDirector</name>
         <dataType>Boolean</dataType>
@@ -264,6 +308,9 @@
         <connector>
             <targetReference>Is_Still_Pending</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Review_Error_Screen</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -287,6 +334,9 @@
         <connector>
             <targetReference>Get_Director_Membership</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Review_Error_Screen</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>DeveloperName</field>
@@ -307,8 +357,11 @@
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Can_Review</targetReference>
+            <targetReference>Get_Secondary_Group</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Review_Error_Screen</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>GroupId</field>
@@ -338,6 +391,9 @@
         <connector>
             <targetReference>Get_Requester</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Review_Error_Screen</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -362,6 +418,9 @@
         <connector>
             <targetReference>Get_Director_Group</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Review_Error_Screen</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -389,6 +448,9 @@
         <connector>
             <targetReference>Review_Screen</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Review_Error_Screen</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -401,6 +463,63 @@
         <object>User</object>
         <queriedFields>Id</queriedFields>
         <queriedFields>Name</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Secondary_Group</name>
+        <label>Get Secondary Approval Group</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Secondary_Membership</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Review_Error_Screen</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Admission_Secondary_Approval</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Secondary_Membership</name>
+        <label>Get Secondary Approval Membership</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Can_Review</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Review_Error_Screen</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>GroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Secondary_Group.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>UserOrGroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>GroupMember</object>
+        <queriedFields>Id</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordRollbacks>
@@ -625,6 +744,11 @@
         <text>Rejected. {!Get_Opportunity.Name} was not changed. {!Get_Requester.Name} will be notified with your comments.</text>
     </textTemplates>
     <textTemplates>
+        <name>textT_StopGroupMissing</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>The Admission Director or Admission Secondary Approval group could not be found, so this Cancel request cannot be reviewed. Ask your Salesforce admin to check the groups.</text>
+    </textTemplates>
+    <textTemplates>
         <name>textT_StopNotCancel</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
         <text>This is a {!varR_Request.Requested_Outcome__c} request, not a Cancel request. Review it with the Review button on the Decision Request instead.</text>
@@ -632,7 +756,7 @@
     <textTemplates>
         <name>textT_StopNotDirector</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>Only members of the Admission Director group can review a Cancel request.</text>
+        <text>Only members of the Admission Director group or the Admission Secondary Approval group can review a Cancel request. Secondary approvers cannot review their own requests.</text>
     </textTemplates>
     <textTemplates>
         <name>textT_StopNotPending</name>

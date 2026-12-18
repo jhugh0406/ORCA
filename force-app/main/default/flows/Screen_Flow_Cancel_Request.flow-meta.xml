@@ -18,6 +18,22 @@
         </connector>
     </assignments>
     <assignments>
+        <name>Set_Stop_Group_Missing</name>
+        <label>Set Stop Message to Group Missing</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varT_StopMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>textT_StopGroupMissing</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Stop_Screen</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Set_Stop_Pending</name>
         <label>Set Stop Message to Pending</label>
         <locationX>0</locationX>
@@ -136,6 +152,31 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Is_Director_Group_Found</name>
+        <label>Was the Director Group Found?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Get_Director_Membership</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Group Found</defaultConnectorLabel>
+        <rules>
+            <name>Group_Missing</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Director_Group.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Stop_Group_Missing</targetReference>
+            </connector>
+            <label>Group Missing</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Is_Director_Submitter</name>
         <label>Did a Director Submit?</label>
         <locationX>0</locationX>
@@ -185,7 +226,7 @@
             <label>Stage Allowed</label>
         </rules>
     </decisions>
-    <description>Started by the Cancel button on an Opportunity. A Counselor gives a free-text reason, confirms, and submits a Cancel request (Decision Request with Requested Outcome Cancel, Pending Director Review); [Decision Request]: Notify Director then sends the Director group a bell and an email linking to [Screen Flow]: Cancel Director Review. Refuses stages other than Applicant, Application Complete, Hold, Accepted, Denied, Deposited and Registered, and refuses when any Decision Request on the Opportunity is already Pending Director Review. A Director group member&apos;s own request is flagged Applied Without Review and applied after a separate screen (second transaction) by [Autolaunched]: Apply Cancel Request; Ozarks Admission is still emailed. Never creates an Application Decision. Runs in system mode. Origin: Cancel change (ADR-009 to ADR-020). Update Message: v1, first version (2026-12-16).</description>
+    <description>Started by the Cancel button on an Opportunity. A Counselor gives a free-text reason, confirms, and submits a Cancel request (Decision Request with Requested Outcome Cancel, Pending Director Review); [Decision Request]: Notify Director then sends the Director group a bell and an email linking to [Screen Flow]: Cancel Director Review. Refuses stages other than Applicant, Application Complete, Hold, Accepted, Denied, Deposited and Registered, and refuses when any Decision Request on the Opportunity is already Pending Director Review. A Director group member&apos;s own request is flagged Applied Without Review and applied after a separate screen (second transaction) by [Autolaunched]: Apply Cancel Request; Ozarks Admission is still emailed. Never creates an Application Decision. Runs in system mode. Stops with a message if the Admission_Director group cannot be found, so a Director is never silently treated as a Counselor. Only Directors skip approval; Admission_Secondary_Approval members submit like Counselors. Origin: Cancel change (ADR-009 to ADR-020, ADR-026, ADR-028). Update Message (2026-12-18, v2): fault paths on every lookup, group-missing stop, wording mentions secondary approvers. v1 (2026-12-16): first version.</description>
     <environments>Default</environments>
     <formulas>
         <name>forB_IsDirector</name>
@@ -276,8 +317,11 @@
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Get_Director_Membership</targetReference>
+            <targetReference>Is_Director_Group_Found</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Save_Error_Screen</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>DeveloperName</field>
@@ -300,6 +344,9 @@
         <connector>
             <targetReference>Check_Open_Request</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Save_Error_Screen</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>GroupId</field>
@@ -329,6 +376,9 @@
         <connector>
             <targetReference>Get_Director_Group</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Save_Error_Screen</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Opportunity__c</field>
@@ -363,6 +413,9 @@
         <connector>
             <targetReference>Is_Stage_Allowed</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Save_Error_Screen</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -482,7 +535,7 @@
         </connector>
         <fields>
             <name>CR_Summary</name>
-            <fieldText>&lt;p&gt;Request cancellation of &lt;b&gt;{!Get_Opportunity.Name}&lt;/b&gt; (stage {!Get_Opportunity.StageName}). The Admission Director reviews every Cancel request.&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;Request cancellation of &lt;b&gt;{!Get_Opportunity.Name}&lt;/b&gt; (stage {!Get_Opportunity.StageName}). The Admission Director or a secondary approver reviews every Cancel request.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
@@ -537,7 +590,7 @@
         <allowPause>false</allowPause>
         <fields>
             <name>SUS_Message</name>
-            <fieldText>&lt;p&gt;Your Cancel request for {!Get_Opportunity.Name} was sent to the Admission Director for review. You will be notified if it is rejected.&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;Your Cancel request for {!Get_Opportunity.Name} was sent to the Admission Director for review. A secondary approver can also review it. You will be notified if it is rejected.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
@@ -581,6 +634,11 @@
             <name>varT_ErrorMessage</name>
         </outputAssignments>
     </subflows>
+    <textTemplates>
+        <name>textT_StopGroupMissing</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>The Admission Director group could not be found, so a Cancel request cannot be submitted. Ask your Salesforce admin to check the group.</text>
+    </textTemplates>
     <textTemplates>
         <name>textT_StopPending</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>

@@ -22,6 +22,32 @@
         </assignmentItems>
     </assignments>
     <assignments>
+        <name>Set_Group_Missing</name>
+        <label>Set Error Message to Group Missing</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varT_ErrorMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>The Admission Director or Admission Secondary Approval group could not be found, so nothing was changed. Ask your Salesforce admin to check the groups.</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Not_Approver</name>
+        <label>Set Error Message to Not an Approver</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varT_ErrorMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Only a member of the Admission Director group, or of the Admission Secondary Approval group who did not raise the request, can approve a Cancel request, so nothing was changed.</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
         <name>Set_Not_Pending_Cancel</name>
         <label>Set Error Message to Not a Pending Cancel</label>
         <locationX>0</locationX>
@@ -60,6 +86,63 @@
             </value>
         </assignmentItems>
     </assignments>
+    <decisions>
+        <name>Are_Groups_Found</name>
+        <label>Were Both Approval Groups Found?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Get_Director_Membership</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Groups Found</defaultConnectorLabel>
+        <rules>
+            <name>Group_Missing</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Director_Group.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Secondary_Group.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Group_Missing</targetReference>
+            </connector>
+            <label>Group Missing</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Can_Approve</name>
+        <label>Can the Approver Approve This Request?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Set_Not_Approver</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not an Approver</defaultConnectorLabel>
+        <rules>
+            <name>Approver_Allowed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>forB_CanApprove</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Cancel_Opportunity</targetReference>
+            </connector>
+            <label>Approver Allowed</label>
+        </rules>
+    </decisions>
     <decisions>
         <name>Is_Pending_Cancel</name>
         <label>Is This a Pending Cancel Request?</label>
@@ -112,13 +195,19 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Cancel_Opportunity</targetReference>
+                <targetReference>Get_Director_Group</targetReference>
             </connector>
             <label>Stage Allowed</label>
         </rules>
     </decisions>
-    <description>Applies an approved Cancel request (a Decision Request with Requested Outcome Cancel). Called by [Screen Flow]: Cancel Director Review (Approve) and by [Screen Flow]: Cancel Request (a Director&apos;s own request). Stops unless the request is a Cancel and is Pending Director Review, and unless the Opportunity is still on an allowed stage (Applicant, Application Complete, Hold, Accepted, Denied, Deposited, Registered). Sets the Opportunity stage to Canceled and Cancel Date to today ([Opportunity] Update Opportunity Fields also stamps Cancel Date and sets the Individual Application to Canceled). Marks the request Approved last, so the admission office email only fires once the Opportunity is canceled. Never creates an Application Decision. On any failure it stops and returns the error; the calling screen flow rolls back the transaction. Runs in system mode. Origin: Cancel change (ADR-009 to ADR-020). Update Message: v1, first version (2026-12-16).</description>
+    <description>Applies an approved Cancel request (a Decision Request with Requested Outcome Cancel). Called by [Screen Flow]: Cancel Director Review (Approve) and by [Screen Flow]: Cancel Request (a Director&apos;s own request). Stops unless the request is a Cancel and is Pending Director Review, and unless the Opportunity is still on an allowed stage (Applicant, Application Complete, Hold, Accepted, Denied, Deposited, Registered). Sets the Opportunity stage to Canceled and Cancel Date to today ([Opportunity] Update Opportunity Fields also stamps Cancel Date and sets the Individual Application to Canceled). Marks the request Approved last, so the admission office email only fires once the Opportunity is canceled. Never creates an Application Decision. On any failure it stops and returns the error; the calling screen flow rolls back the transaction. Runs in system mode. Also stops unless the approver (varT_ApproverId) is a direct member of the Admission_Director group, or of the Admission_Secondary_Approval group and not the requester; and stops if either group cannot be found. Origin: Cancel change (ADR-009 to ADR-020, ADR-026, ADR-028). Update Message (2026-12-18, v2): approver check added for Directors and secondary approvers, with a group-missing stop, so the apply step no longer trusts the calling screen. v1 (2026-12-16): first version.</description>
     <environments>Default</environments>
+    <formulas>
+        <description>True when the approver is in the Admission_Director group, or is in the Admission_Secondary_Approval group and did not raise the request (secondary approvers cannot approve their own requests; a Director can apply their own). Ids are compared with CASESAFEID so 15- and 18-character Ids match. Direct group members only: nested groups and roles are not counted.</description>
+        <name>forB_CanApprove</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(NOT(ISBLANK({!Get_Director_Membership.Id})), AND(NOT(ISBLANK({!Get_Secondary_Membership.Id})), NOT(CASESAFEID({!Get_Request.Requested_By__c}) = CASESAFEID({!varT_ApproverId}))))</expression>
+    </formulas>
     <formulas>
         <description>Director comments to save: the new comments when the reviewer typed some, otherwise the comments already on the request.</description>
         <name>forT_FinalComments</name>
@@ -152,6 +241,120 @@
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Director_Group</name>
+        <label>Get Director Group</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Secondary_Group</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Set_Fault</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Admission_Director</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Director_Membership</name>
+        <label>Get Director Membership</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Secondary_Membership</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Set_Fault</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>GroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Director_Group.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>UserOrGroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>varT_ApproverId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>GroupMember</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Secondary_Group</name>
+        <label>Get Secondary Approval Group</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Are_Groups_Found</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Set_Fault</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Admission_Secondary_Approval</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Secondary_Membership</name>
+        <label>Get Secondary Approval Membership</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Can_Approve</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Set_Fault</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>GroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Secondary_Group.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>UserOrGroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>varT_ApproverId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>GroupMember</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordLookups>
         <name>Get_Opportunity</name>
         <label>Get Opportunity</label>
@@ -205,6 +408,7 @@
         <queriedFields>Requested_Outcome__c</queriedFields>
         <queriedFields>Opportunity__c</queriedFields>
         <queriedFields>Director_Comments__c</queriedFields>
+        <queriedFields>Requested_By__c</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
